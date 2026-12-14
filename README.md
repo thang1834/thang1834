@@ -15,6 +15,7 @@ I'm a software developer passionate about building applications and constantly l
 ### 🛠️ My Tech Stack
 
 #### 🌐 Languages
+![Rust](https://img.shields.io/badge/-Rust-05122A?style=flat&logo=rust&logoColor=DEA584&labelColor=05122A)
 ![Java](https://img.shields.io/badge/-Java-05122A?style=flat&logo=Java&logoColor=FFA518&labelColor=05122A)
 ![Go](https://img.shields.io/badge/-Go-05122A?style=flat&logo=go&logoColor=00ADD8&labelColor=05122A)
 ![Python](https://img.shields.io/badge/-Python-05122A?style=flat&logo=python&labelColor=05122A)
@@ -31,6 +32,14 @@ I'm a software developer passionate about building applications and constantly l
 ![Nuxt.js](https://img.shields.io/badge/-Nuxt.js-05122A?style=flat&logo=nuxt.js&logoColor=00DC82&labelColor=05122A)
 ![.Net](https://img.shields.io/badge/-.Net-05122A?style=flat&logo=.net&logoColor=5C2D91&labelColor=05122A)
 ![Three.js](https://img.shields.io/badge/-Three.js-05122A?style=flat&logo=three.js&logoColor=white&labelColor=05122A)
+
+#### 🤖 AI & OCR
+![RapidOCR](https://img.shields.io/badge/-RapidOCR-05122A?style=flat&labelColor=05122A)
+![PaddleOCR](https://img.shields.io/badge/-PaddleOCR-05122A?style=flat&labelColor=05122A)
+![ONNX Runtime](https://img.shields.io/badge/-ONNX%20Runtime-05122A?style=flat&logo=onnx&logoColor=005CED&labelColor=05122A)
+![OpenCV](https://img.shields.io/badge/-OpenCV-05122A?style=flat&logo=opencv&logoColor=5C3EE8&labelColor=05122A)
+![LLM Agents](https://img.shields.io/badge/-LLM%20Agents-05122A?style=flat&labelColor=05122A)
+![MCP](https://img.shields.io/badge/-MCP-05122A?style=flat&labelColor=05122A)
 
 #### 🗄️ Databases
 ![Postgres](https://img.shields.io/badge/-Postgres-05122A?style=flat&logo=postgresql&logoColor=316192&labelColor=05122A)
