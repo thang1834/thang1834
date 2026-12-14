@@ -4,7 +4,11 @@
 
 I'm a software developer passionate about building applications and constantly learning new technologies. My journey is defined by a **"learning-by-doing"** mindset, where I prioritize adaptability and practical problem-solving as my core strengths.
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&size=16&pause=1000&color=FFFFFF&multiline=true&width=844&height=155&lines=%F0%9F%92%A1+I+like+to+explore+new+technologies+and+develop+software+solutions.;%F0%9F%8C%B1+On+track+for+deep+diving+into+AI+integration%2C+Systems+Design+and+Cloud+Architecture.;%F0%9F%91%AF+Seeking+complex+projects+that+push+my+boundaries+and+expose+me+to+new+domains.;%F0%9F%92%AC+Open+for+contributing+to+tech+communities.)](https://git.io/typing-svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&size=15&pause=1000&multiline=true&width=900&height=155&color=FFFFFF&lines=%F0%9F%92%A1+I+like+to+explore+new+technologies+and+develop+software+solutions.;%F0%9F%8C%B1+On+track+for+deep+diving+into+AI+integration%2C+Systems+Design+and+Cloud+Architecture.;%F0%9F%91%AF+Seeking+complex+projects+that+push+my+boundaries+and+expose+me+to+new+domains.;%F0%9F%92%AC+Open+for+contributing+to+tech+communities.">
+  <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&size=15&pause=1000&multiline=true&width=900&height=155&color=1F2328&lines=%F0%9F%92%A1+I+like+to+explore+new+technologies+and+develop+software+solutions.;%F0%9F%8C%B1+On+track+for+deep+diving+into+AI+integration%2C+Systems+Design+and+Cloud+Architecture.;%F0%9F%91%AF+Seeking+complex+projects+that+push+my+boundaries+and+expose+me+to+new+domains.;%F0%9F%92%AC+Open+for+contributing+to+tech+communities.">
+  <img alt="Typing SVG" src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=15&pause=1000&multiline=true&width=900&height=155&color=1F2328&lines=%F0%9F%92%A1+I+like+to+explore+new+technologies+and+develop+software+solutions.;%F0%9F%8C%B1+On+track+for+deep+diving+into+AI+integration%2C+Systems+Design+and+Cloud+Architecture.;%F0%9F%91%AF+Seeking+complex+projects+that+push+my+boundaries+and+expose+me+to+new+domains.;%F0%9F%92%AC+Open+for+contributing+to+tech+communities.">
+</picture>
 
 ---
 
@@ -80,6 +84,10 @@ I'm a software developer passionate about building applications and constantly l
 
 <div align="center">
   <a href="https://git.io/typing-svg">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=16&pause=1000&color=FFFFFF&width=600&height=30&lines=Thanks+for+visiting!+Feel+free+to+reach+out+to+collaborate." alt="Typing SVG" />
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&size=16&pause=1000&width=600&height=30&lines=Thanks+for+visiting!+Feel+free+to+reach+out+to+collaborate.&color=FFFFFF">
+      <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&size=16&pause=1000&width=600&height=30&lines=Thanks+for+visiting!+Feel+free+to+reach+out+to+collaborate.&color=1F2328">
+      <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=16&pause=1000&width=600&height=30&lines=Thanks+for+visiting!+Feel+free+to+reach+out+to+collaborate.&color=1F2328" alt="Typing SVG" />
+    </picture>
   </a>
 </div>
