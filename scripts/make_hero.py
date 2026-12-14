@@ -1,0 +1,163 @@
+#!/usr/bin/env python3
+"""Generate profile hero SVG (dot-matrix portrait + wordmark + live stats).
+
+Usage: python3 make_hero.py [avatar.png] [out_dir]
+Stats are fetched from the GitHub API when possible (GITHUB_TOKEN env optional);
+fallbacks keep the card rendering offline.
+"""
+import json
+import os
+import sys
+import urllib.request
+
+from PIL import Image, ImageEnhance
+
+USER = "thang1834"
+FALLBACK = {"repos": 26, "prs_merged": 979, "contributions": 6726, "followers": 24}
+
+
+def fetch_stats():
+    stats = dict(FALLBACK)
+    token = os.environ.get("GITHUB_TOKEN", "")
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "profile-hero"}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+
+    def get(url):
+        req = urllib.request.Request(url, headers=headers)
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return json.load(r)
+
+    try:
+        u = get(f"https://api.github.com/users/{USER}")
+        stats["repos"] = u["public_repos"]
+        stats["followers"] = u["followers"]
+    except Exception as e:
+        print("user stats fallback:", e)
+    # PRs merged: most are in a private repo, so the search API (even with
+    # GITHUB_TOKEN) only sees the public handful. Keep the verified total
+    # from FALLBACK / PRS_MERGED env instead of letting it drop.
+    if os.environ.get("PRS_MERGED"):
+        stats["prs_merged"] = int(os.environ["PRS_MERGED"])
+    if token:
+        try:
+            q = {"query": "query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{totalContributions}}}}",
+                 "variables": {"login": USER}}
+            req = urllib.request.Request("https://api.github.com/graphql",
+                                         data=json.dumps(q).encode(), headers=headers)
+            with urllib.request.urlopen(req, timeout=20) as r:
+                d = json.load(r)
+            stats["contributions"] = d["data"]["user"]["contributionsCollection"]["contributionCalendar"]["totalContributions"]
+        except Exception as e:
+            print("contributions fallback:", e)
+    return stats
+
+
+def dot_portrait(path, cx, cy, radius, dark=True):
+    """Dot-matrix portrait inside a circle, warm dots on dark / ink dots on light."""
+    img = Image.open(path).convert("L")
+    w, h = img.size
+    # crop around the subject (upper-centre of the avatar)
+    side = int(min(w, h) * 0.92)
+    x0 = int(w * 0.52 - side / 2)
+    y0 = int(h * 0.04)
+    img = img.crop((max(0, x0), y0, max(0, x0) + side, y0 + side))
+    img = ImageEnhance.Contrast(img).enhance(1.25)
+    n = 72
+    small = img.resize((n, n))
+    px = small.load()
+    cell = (radius * 2) / n
+    dots = []
+    for j in range(n):
+        for i in range(n):
+            x = cx - radius + (i + 0.5) * cell
+            y = cy - radius + (j + 0.5) * cell
+            if (x - cx) ** 2 + (y - cy) ** 2 > (radius - cell) ** 2:
+                continue
+            lum = px[i, j] / 255.0
+            # subject is darker than the misty background: invert so he pops
+            v = 1.0 - lum
+            if v < 0.18:
+                continue
+            r = 0.6 + v * cell * 0.42
+            if dark:
+                # warm amber -> pale gold by intensity
+                cr = int(140 + v * 115)
+                cg = int(105 + v * 110)
+                cb = int(60 + v * 80)
+                op = 0.35 + v * 0.65
+            else:
+                cr, cg, cb = 31, 35, 40
+                op = 0.25 + v * 0.75
+            dots.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.2f}" fill="rgb({cr},{cg},{cb})" opacity="{op:.2f}"/>')
+    return "\n".join(dots)
+
+
+def hero(stats, avatar, dark=True):
+    W, H = 1200, 520
+    if dark:
+        bg, panel, ink, sub, line, accent = "#0a0f1e", "#0d1428", "#e8edf7", "#8b98b8", "#1d2a4a", "#3fb950"
+        grid = "#16203c"
+    else:
+        bg, panel, ink, sub, line, accent = "#f6f8fa", "#ffffff", "#1f2328", "#59636e", "#d1d9e0", "#1a7f37"
+        grid = "#e3e9f0"
+    grid_lines = []
+    for x in range(0, W + 1, 48):
+        grid_lines.append(f'<line x1="{x}" y1="0" x2="{x}" y2="{H}" stroke="{grid}" stroke-width="1"/>')
+    for y in range(0, H + 1, 48):
+        grid_lines.append(f'<line x1="0" y1="{y}" x2="{W}" y2="{y}" stroke="{grid}" stroke-width="1"/>')
+
+    portrait = dot_portrait(avatar, 905, 215, 168, dark=dark)
+
+    # 3D wordmark: stacked offset layers
+    layers = []
+    for k in range(6, 0, -1):
+        layers.append(
+            f'<text x="{72 + k * 2.2:.0f}" y="{218 + k * 2.2:.0f}" font-family="Arial Black, Arial, sans-serif" '
+            f'font-size="118" font-weight="900" letter-spacing="2" fill="{accent}" opacity="{0.10 + (6 - k) * 0.05:.2f}">THANG</text>')
+    layers.append(
+        f'<text x="72" y="218" font-family="Arial Black, Arial, sans-serif" font-size="118" '
+        f'font-weight="900" letter-spacing="2" fill="{ink}">THANG</text>')
+
+    items = [("REPOSITORIES", stats["repos"]), ("PRS MERGED", stats["prs_merged"]),
+             ("CONTRIBUTIONS", stats["contributions"]), ("FOLLOWERS", stats["followers"])]
+    stat_svg = []
+    for idx, (label, val) in enumerate(items):
+        x = 72 + idx * 272
+        stat_svg.append(f'<circle cx="{x}" cy="432" r="3.5" fill="{accent}"/>')
+        stat_svg.append(f'<text x="{x + 14}" y="437" font-family="Consolas, monospace" font-size="15" letter-spacing="3" fill="{sub}">{label}</text>')
+        stat_svg.append(f'<text x="{x}" y="486" font-family="Arial, sans-serif" font-size="44" font-weight="700" fill="{ink}">{val:,}</text>')
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
+<rect width="{W}" height="{H}" rx="24" fill="{bg}"/>
+{''.join(grid_lines)}
+<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="24" fill="none" stroke="{line}" stroke-width="2"/>
+<text x="72" y="72" font-family="Consolas, monospace" font-size="16" letter-spacing="5" fill="{sub}">THANG1834 / LIVING IDENTITY</text>
+<text x="{W - 72}" y="72" text-anchor="end" font-family="Consolas, monospace" font-size="16" letter-spacing="2" fill="{sub}">@thang1834</text>
+{''.join(layers)}
+<text x="76" y="272" font-family="Arial, sans-serif" font-size="27" font-weight="600" fill="{ink}">Software Developer</text>
+<text x="76" y="310" font-family="Consolas, monospace" font-size="19" fill="{sub}">Rust · Python · Vue · AI &amp; OCR</text>
+<text x="76" y="352" font-family="Arial, sans-serif" font-size="19" fill="{sub}">Building land-document OCR systems</text>
+<text x="76" y="380" font-family="Arial, sans-serif" font-size="19" fill="{sub}">and AI-agent tooling, learning by doing.</text>
+<circle cx="905" cy="215" r="186" fill="none" stroke="{line}" stroke-width="2"/>
+<circle cx="905" cy="215" r="172" fill="{panel}" stroke="{accent}" stroke-width="1.5" stroke-dasharray="4 7" opacity="0.95"/>
+{portrait}
+<line x1="72" y1="408" x2="{W - 72}" y2="408" stroke="{line}" stroke-width="1.5"/>
+{''.join(stat_svg)}
+</svg>'''
+
+
+def main():
+    avatar = sys.argv[1] if len(sys.argv) > 1 else "avatar.png"
+    out = sys.argv[2] if len(sys.argv) > 2 else "."
+    os.makedirs(out, exist_ok=True)
+    stats = fetch_stats()
+    print("stats:", stats)
+    for dark, name in [(True, "hero-dark.svg"), (False, "hero-light.svg")]:
+        with open(os.path.join(out, name), "w", encoding="utf-8") as f:
+            f.write(hero(stats, avatar, dark=dark))
+        print("wrote", name)
+
+
+if __name__ == "__main__":
+    main()
