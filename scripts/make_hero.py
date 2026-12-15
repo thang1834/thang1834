@@ -213,7 +213,7 @@ def hero(stats, avatar, dark=True):
 {wordmark}
 <g opacity="1">{subtitle_fade}
 <text x="76" y="272" font-family="Arial, sans-serif" font-size="27" font-weight="600" fill="{ink}">Software Developer</text>
-<text x="76" y="310" font-family="Consolas, monospace" font-size="19" fill="{sub}">Phú Thọ - Việt Nam</text>
+<text x="76" y="310" font-family="Consolas, monospace" font-size="19" fill="{sub}">Phu Tho - Viet Nam</text>
 <text x="76" y="352" font-family="Arial, sans-serif" font-size="19" fill="{sub}">Passionate about building applications and exploring new</text>
 <text x="76" y="380" font-family="Arial, sans-serif" font-size="19" fill="{sub}">technologies — learning by doing, solving problems practically.</text>
 </g>
