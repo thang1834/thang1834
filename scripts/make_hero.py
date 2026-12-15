@@ -115,9 +115,23 @@ def hero(stats, avatar, dark=True):
         layers.append(
             f'<text x="{72 + k * 2.2:.0f}" y="{218 + k * 2.2:.0f}" font-family="Arial Black, Arial, sans-serif" '
             f'font-size="118" font-weight="900" letter-spacing="2" fill="{accent}" opacity="{0.10 + (6 - k) * 0.05:.2f}">THANG</text>')
-    layers.append(
-        f'<text x="72" y="218" font-family="Arial Black, Arial, sans-serif" font-size="118" '
-        f'font-weight="900" letter-spacing="2" fill="{ink}">THANG</text>')
+    # Animated wordmark: dotted <-> solid crossfade, fade out in the dark
+    # phase, return as dotted. 20s SMIL loop (GitHub renders SMIL in <img>).
+    kt = "0;0.20;0.28;0.45;0.50;0.62;0.74;0.82;1"
+    spl = ";".join(["0.42 0 0.58 1"] * 8)
+    def fade(values):
+        return (f'<animate attributeName="opacity" dur="20s" repeatCount="indefinite" '
+                f'keyTimes="{kt}" values="{values}" calcMode="spline" keySplines="{spl}"/>')
+    solid = (f'<g opacity="0">{fade("0;0;1;1;0;0;0;0;0")}'
+             + "".join(layers)
+             + f'<text x="72" y="218" font-family="Arial Black, Arial, sans-serif" font-size="118" '
+               f'font-weight="900" letter-spacing="2" fill="{ink}">THANG</text></g>')
+    dotted = (f'<g opacity="1">{fade("1;1;0;0;0;0;0;1;1")}'
+              f'<text x="72" y="218" font-family="Arial Black, Arial, sans-serif" font-size="118" '
+              f'font-weight="900" letter-spacing="2" fill="url(#dotpat)">THANG</text></g>')
+    wordmark = solid + dotted
+    subtitle_fade = fade("1;1;1;1;0;0;0;1;1")
+    portrait_fade = fade("1;1;1;1;0.10;0.10;1;1;1")
 
     items = [("REPOSITORIES", stats["repos"]), ("PRS MERGED", stats["prs_merged"]),
              ("CONTRIBUTIONS", stats["contributions"]), ("FOLLOWERS", stats["followers"])]
@@ -129,19 +143,25 @@ def hero(stats, avatar, dark=True):
         stat_svg.append(f'<text x="{x}" y="486" font-family="Arial, sans-serif" font-size="44" font-weight="700" fill="{ink}">{val:,}</text>')
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
+<defs><pattern id="dotpat" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="2.3" fill="{ink}"/></pattern></defs>
 <rect width="{W}" height="{H}" rx="24" fill="{bg}"/>
 {''.join(grid_lines)}
 <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="24" fill="none" stroke="{line}" stroke-width="2"/>
 <text x="72" y="72" font-family="Consolas, monospace" font-size="16" letter-spacing="5" fill="{sub}">THANG1834 / LIVING IDENTITY</text>
 <text x="{W - 72}" y="72" text-anchor="end" font-family="Consolas, monospace" font-size="16" letter-spacing="2" fill="{sub}">@thang1834</text>
-{''.join(layers)}
+{wordmark}
+<g opacity="1">{subtitle_fade}
 <text x="76" y="272" font-family="Arial, sans-serif" font-size="27" font-weight="600" fill="{ink}">Software Developer</text>
 <text x="76" y="310" font-family="Consolas, monospace" font-size="19" fill="{sub}">Rust · Python · Vue · AI &amp; OCR</text>
 <text x="76" y="352" font-family="Arial, sans-serif" font-size="19" fill="{sub}">Building land-document OCR systems</text>
 <text x="76" y="380" font-family="Arial, sans-serif" font-size="19" fill="{sub}">and AI-agent tooling, learning by doing.</text>
+</g>
 <circle cx="905" cy="215" r="186" fill="none" stroke="{line}" stroke-width="2"/>
-<circle cx="905" cy="215" r="172" fill="{panel}" stroke="{accent}" stroke-width="1.5" stroke-dasharray="4 7" opacity="0.95"/>
+<circle cx="905" cy="215" r="186" fill="none" stroke="{accent}" stroke-width="2.5" stroke-dasharray="70 1099" stroke-linecap="round" opacity="0.8"><animateTransform attributeName="transform" type="rotate" from="0 905 215" to="360 905 215" dur="24s" repeatCount="indefinite"/></circle>
+<circle cx="905" cy="215" r="172" fill="{panel}" stroke="{accent}" stroke-width="1.5" stroke-dasharray="4 7" opacity="0.95"><animateTransform attributeName="transform" type="rotate" from="360 905 215" to="0 905 215" dur="90s" repeatCount="indefinite"/></circle>
+<g opacity="1">{portrait_fade}
 {portrait}
+</g>
 <line x1="72" y1="408" x2="{W - 72}" y2="408" stroke="{line}" stroke-width="1.5"/>
 {''.join(stat_svg)}
 </svg>'''
