@@ -106,9 +106,9 @@ def main():
         "snake" if (datetime.datetime.utcnow().hour + 7) % 2 else "pacman")
     extra = 110 if contrib == "snake" else 0
     slices = [("head-top", 0, 0, 1200, 64),
-              ("head-left", 0, 64, 208, 54), ("pill-lang", 208, 64, 132, 54),
-              ("head-right", 340, 64, 860, 54),
-              ("top", 0, 118, 1200, y_pac + 108 + extra), ("mid-left", 0, y_pac + 226 + extra, 438, 40),
+              ("head-left", 0, 64, 208, 44), ("pill-lang", 208, 64, 132, 44),
+              ("head-right", 340, 64, 860, 44),
+              ("top", 0, 108, 1200, y_pac + 118 + extra), ("mid-left", 0, y_pac + 226 + extra, 438, 40),
               ("pill-paypal", 438, y_pac + 226 + extra, 150, 40), ("mid-gap", 588, y_pac + 226 + extra, 16, 40),
               ("pill-coffee", 604, y_pac + 226 + extra, 196, 40), ("mid-right", 800, y_pac + 226 + extra, 400, 40),
               ("bottom", 0, y_pac + 266 + extra, 1200, 106)]
