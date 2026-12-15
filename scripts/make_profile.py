@@ -58,6 +58,13 @@ def profile(dark=True):
 <g>{hero}</g>
 <g transform="translate(0,{y_stack})">{stack}</g>
 <g transform="translate(0,{y_telem})">{telem}</g>
+
+<g stroke="{accent}" stroke-width="2" fill="none"><!-- contrib-corner -->
+  <path d="M 46 {y_pac - 24} L 28 {y_pac - 24} L 28 {y_pac - 6}"/>
+  <path d="M 1154 {y_pac - 24} L 1172 {y_pac - 24} L 1172 {y_pac - 6}"/>
+  <path d="M 46 {y_pac + 214} L 28 {y_pac + 214} L 28 {y_pac + 196}"/>
+  <path d="M 1154 {y_pac + 214} L 1172 {y_pac + 214} L 1172 {y_pac + 196}"/>
+</g>
 <text x="56" y="{y_pac + 8}" font-family="Consolas, monospace" font-size="16" letter-spacing="5" fill="{accent}">CONTRIBUTIONS</text>
 {pac_svg}
 
