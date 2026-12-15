@@ -41,7 +41,7 @@ def profile(dark=True):
     else:
         pac_url = ("https://raw.githubusercontent.com/thang1834/thang1834/pacman-output/"
                    + ("pacman-contribution-graph-dark.svg" if dark else "pacman-contribution-graph.svg"))
-    extra = 70 if contrib == "snake" else 0
+    extra = 110 if contrib == "snake" else 0
     pac_svg = ""
     try:
         import urllib.request
@@ -62,13 +62,11 @@ def profile(dark=True):
     accent = "#7cc7e8" if dark else "#0969da"
     H = y_pac + 372 + extra
     if os.environ.get("LANG") == "vi":
-        lang_pill = (f'<g font-family="Consolas, monospace"><rect x="1046" y="14" width="118" height="36" rx="18" fill="none" stroke="{accent}" stroke-opacity="0.6"/>'
-                     f'<rect x="1062" y="24" width="26" height="16" fill="#012169"/><path d="M1062 24 L1088 40 M1088 24 L1062 40" stroke="#fff" stroke-width="3"/><path d="M1075 24 V40 M1062 32 H1088" stroke="#C8102E" stroke-width="4"/>'
-                     f'<text x="1100" y="38" font-size="16" fill="{sub}">EN</text></g>')
+        lang_pill = (f'<g font-family="Consolas, monospace"><text x="214" y="98" font-size="16" letter-spacing="2" fill="{sub}">| EN</text>'
+                     f'<rect x="272" y="86" width="26" height="16" fill="#012169"/><path d="M272 86 L298 102 M298 86 L272 102" stroke="#fff" stroke-width="3"/><path d="M285 86 V102 M272 94 H298" stroke="#C8102E" stroke-width="4"/></g>')
     else:
-        lang_pill = (f'<g font-family="Consolas, monospace"><rect x="1046" y="14" width="118" height="36" rx="18" fill="none" stroke="{accent}" stroke-opacity="0.6"/>'
-                     f'<rect x="1062" y="24" width="26" height="16" fill="#DA251D"/><path d="M1075 27 l1.8 3.7 4 .6 -2.9 2.8 .7 4 -3.6-1.9 -3.6 1.9 .7-4 -2.9-2.8 4-.6z" fill="#FFDE00"/>'
-                     f'<text x="1100" y="38" font-size="16" fill="{sub}">VI</text></g>')
+        lang_pill = (f'<g font-family="Consolas, monospace"><text x="214" y="98" font-size="16" letter-spacing="2" fill="{sub}">| VI</text>'
+                     f'<rect x="272" y="86" width="26" height="16" fill="#DA251D"/><path d="M285 89 l1.8 3.7 4 .6 -2.9 2.8 .7 4 -3.6-1.9 -3.6 1.9 .7-4 -2.9-2.8 4-.6z" fill="#FFDE00"/></g>')
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="{H}" viewBox="0 0 1200 {H}">
 <defs><linearGradient id="border-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{accent}" stop-opacity="0.55"/><stop offset="0.5" stop-color="{accent}" stop-opacity="0.15"/><stop offset="1" stop-color="#ff2d55" stop-opacity="0.4"/></linearGradient></defs>
 <rect width="1200" height="{H}" fill="{bg}"/>
@@ -106,10 +104,11 @@ def main():
     import datetime
     contrib = os.environ.get("CONTRIB") or (
         "snake" if (datetime.datetime.utcnow().hour + 7) % 2 else "pacman")
-    extra = 70 if contrib == "snake" else 0
-    slices = [("head-left", 0, 0, 1040, 64), ("pill-lang", 1040, 0, 124, 64),
-              ("head-right", 1164, 0, 36, 64),
-              ("top", 0, 64, 1200, y_pac + 162 + extra), ("mid-left", 0, y_pac + 226 + extra, 438, 40),
+    extra = 110 if contrib == "snake" else 0
+    slices = [("head-top", 0, 0, 1200, 64),
+              ("head-left", 0, 64, 208, 54), ("pill-lang", 208, 64, 132, 54),
+              ("head-right", 340, 64, 860, 54),
+              ("top", 0, 118, 1200, y_pac + 108 + extra), ("mid-left", 0, y_pac + 226 + extra, 438, 40),
               ("pill-paypal", 438, y_pac + 226 + extra, 150, 40), ("mid-gap", 588, y_pac + 226 + extra, 16, 40),
               ("pill-coffee", 604, y_pac + 226 + extra, 196, 40), ("mid-right", 800, y_pac + 226 + extra, 400, 40),
               ("bottom", 0, y_pac + 266 + extra, 1200, 106)]
@@ -127,7 +126,7 @@ def main():
         head += re.search(r'<rect width="1200"[^>]*/>', body).group(0)
         head += body[body.rindex('<g font-family="Consolas, monospace">'):]
         for sname, x, y, w, h in slices:
-            content = body if sname == "top" else (head if sname.startswith(("head", "pill-lang")) else small)
+            content = body if sname in ("top", "head-left", "head-right") else (head if sname.startswith(("head", "pill-lang")) else small)
             svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
                    f'viewBox="{x} {y} {w} {h}">{content}</svg>')
             open(os.path.join(out, f"{prefix}-{sname}-{mode}.svg"), "w", encoding="utf-8").write(svg)
