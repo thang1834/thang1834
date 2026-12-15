@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1736" viewBox="0 0 1200 1736">
-<rect width="1200" height="1736" fill="#f6f8fa"/><rect x="1" y="1" width="1198" height="1734" rx="18" fill="none" stroke="#0969da" stroke-opacity="0.35"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1868" viewBox="0 0 1200 1868">
+<defs><linearGradient id="border-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0969da" stop-opacity="0.55"/><stop offset="0.5" stop-color="#0969da" stop-opacity="0.15"/><stop offset="1" stop-color="#ff2d55" stop-opacity="0.4"/></linearGradient></defs>
+<rect width="1200" height="1868" fill="#f6f8fa"/><rect x="1" y="1" width="1198" height="1866" rx="18" fill="none" stroke="url(#border-grad)" stroke-width="1.5"/>
 <g><defs><pattern id="hero-dotpat" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="2.3" fill="#1f2328"/></pattern><clipPath id="hero-portraitclip"><circle cx="905" cy="215" r="172"/></clipPath><linearGradient id="hero-scanglow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff2d55" stop-opacity="0"/><stop offset="0.85" stop-color="#ff2d55" stop-opacity="0.16"/><stop offset="1" stop-color="#ff2d55" stop-opacity="0.30"/></linearGradient></defs>
 <rect width="1200" height="520" rx="24" fill="#f6f8fa"/>
 <line x1="0" y1="0" x2="0" y2="520" stroke="#e3e9f0" stroke-width="1"/><line x1="48" y1="0" x2="48" y2="520" stroke="#e3e9f0" stroke-width="1"/><line x1="96" y1="0" x2="96" y2="520" stroke="#e3e9f0" stroke-width="1"/><line x1="144" y1="0" x2="144" y2="520" stroke="#e3e9f0" stroke-width="1"/><line x1="192" y1="0" x2="192" y2="520" stroke="#e3e9f0" stroke-width="1"/><line x1="240" y1="0" x2="240" y2="520" stroke="#e3e9f0" stroke-width="1"/><line x1="288" y1="0" x2="288" y2="520" stroke="#e3e9f0" stroke-width="1"/><line x1="336" y1="0" x2="336" y2="520" stroke="#e3e9f0" stroke-width="1"/><line x1="384" y1="0" x2="384" y2="520" stroke="#e3e9f0" stroke-width="1"/><line x1="432" y1="0" x2="432" y2="520" stroke="#e3e9f0" stroke-width="1"/><line x1="480" y1="0" x2="480" y2="520" stroke="#e3e9f0" stroke-width="1"/><line x1="528" y1="0" x2="528" y2="520" stroke="#e3e9f0" stroke-width="1"/><line x1="576" y1="0" x2="576" y2="520" stroke="#e3e9f0" stroke-width="1"/><line x1="624" y1="0" x2="624" y2="520" stroke="#e3e9f0" stroke-width="1"/><line x1="672" y1="0" x2="672" y2="520" stroke="#e3e9f0" stroke-width="1"/><line x1="720" y1="0" x2="720" y2="520" stroke="#e3e9f0" stroke-width="1"/><line x1="768" y1="0" x2="768" y2="520" stroke="#e3e9f0" stroke-width="1"/><line x1="816" y1="0" x2="816" y2="520" stroke="#e3e9f0" stroke-width="1"/><line x1="864" y1="0" x2="864" y2="520" stroke="#e3e9f0" stroke-width="1"/><line x1="912" y1="0" x2="912" y2="520" stroke="#e3e9f0" stroke-width="1"/><line x1="960" y1="0" x2="960" y2="520" stroke="#e3e9f0" stroke-width="1"/><line x1="1008" y1="0" x2="1008" y2="520" stroke="#e3e9f0" stroke-width="1"/><line x1="1056" y1="0" x2="1056" y2="520" stroke="#e3e9f0" stroke-width="1"/><line x1="1104" y1="0" x2="1104" y2="520" stroke="#e3e9f0" stroke-width="1"/><line x1="1152" y1="0" x2="1152" y2="520" stroke="#e3e9f0" stroke-width="1"/><line x1="1200" y1="0" x2="1200" y2="520" stroke="#e3e9f0" stroke-width="1"/><line x1="0" y1="0" x2="1200" y2="0" stroke="#e3e9f0" stroke-width="1"/><line x1="0" y1="48" x2="1200" y2="48" stroke="#e3e9f0" stroke-width="1"/><line x1="0" y1="96" x2="1200" y2="96" stroke="#e3e9f0" stroke-width="1"/><line x1="0" y1="144" x2="1200" y2="144" stroke="#e3e9f0" stroke-width="1"/><line x1="0" y1="192" x2="1200" y2="192" stroke="#e3e9f0" stroke-width="1"/><line x1="0" y1="240" x2="1200" y2="240" stroke="#e3e9f0" stroke-width="1"/><line x1="0" y1="288" x2="1200" y2="288" stroke="#e3e9f0" stroke-width="1"/><line x1="0" y1="336" x2="1200" y2="336" stroke="#e3e9f0" stroke-width="1"/><line x1="0" y1="384" x2="1200" y2="384" stroke="#e3e9f0" stroke-width="1"/><line x1="0" y1="432" x2="1200" y2="432" stroke="#e3e9f0" stroke-width="1"/><line x1="0" y1="480" x2="1200" y2="480" stroke="#e3e9f0" stroke-width="1"/>
@@ -111,6 +112,10 @@
 <rect x="785" y="294" width="93" height="38" rx="19" fill="#ffffff" stroke="#c3d5df"/>
 <circle cx="803" cy="313" r="3" fill="#0969da"/>
 <text x="815" y="319" font-family="Consolas, monospace" font-size="16" fill="#10222e">Pytest</text>
+<path d="M 46 28 L 28 28 L 28 46" fill="none" stroke="#0969da" stroke-width="2"/>
+<path d="M 1154 28 L 1172 28 L 1172 46" fill="none" stroke="#0969da" stroke-width="2"/>
+<path d="M 46 344 L 28 344 L 28 326" fill="none" stroke="#0969da" stroke-width="2"/>
+<path d="M 1154 344 L 1172 344 L 1172 326" fill="none" stroke="#0969da" stroke-width="2"/>
 </g>
 <g transform="translate(0,948)">
 
@@ -727,4 +732,13 @@
 					keyTimes="0.0000;0.0777;0.1114;0.1439;0.1613;0.1682;0.1833;1.0000"
 					values="hidden;visible;hidden;visible;hidden;visible;hidden;hidden" />
 			</use></g></svg>
+
+<g font-family="Consolas, monospace">
+  <rect x="438" y="1722" width="150" height="40" rx="20" fill="none" stroke="#0969da" stroke-opacity="0.5"/>
+  <text x="513" y="1748" font-size="16" fill="#4d6a7a" text-anchor="middle">PayPal</text>
+  <rect x="604" y="1722" width="196" height="40" rx="20" fill="none" stroke="#0969da" stroke-opacity="0.5"/>
+  <text x="702" y="1748" font-size="16" fill="#4d6a7a" text-anchor="middle">Buy Me a Coffee</text>
+  <clipPath id="thanks-clip"><rect x="318" y="1788" width="0" height="34"><animate attributeName="width" dur="7s" repeatCount="indefinite" keyTimes="0;0.55;0.85;1" values="0;564;564;0"/></rect></clipPath>
+  <text x="318" y="1812" font-size="19" fill="#4d6a7a" clip-path="url(#thanks-clip)">Thanks for visiting! Feel free to reach out to collaborate.</text>
+</g>
 </svg>

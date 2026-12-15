@@ -73,4 +73,8 @@
 <rect x="785" y="294" width="93" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
 <circle cx="803" cy="313" r="3" fill="#7cc7e8"/>
 <text x="815" y="319" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">Pytest</text>
+<path d="M 46 28 L 28 28 L 28 46" fill="none" stroke="#7cc7e8" stroke-width="2"/>
+<path d="M 1154 28 L 1172 28 L 1172 46" fill="none" stroke="#7cc7e8" stroke-width="2"/>
+<path d="M 46 344 L 28 344 L 28 326" fill="none" stroke="#7cc7e8" stroke-width="2"/>
+<path d="M 1154 344 L 1172 344 L 1172 326" fill="none" stroke="#7cc7e8" stroke-width="2"/>
 </svg>
