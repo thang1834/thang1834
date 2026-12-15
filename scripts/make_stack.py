@@ -31,7 +31,7 @@ def stack(dark=True):
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
              f'<rect width="{W}" height="{H}" rx="18" fill="{bg}"/>',
              f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="18" fill="none" stroke="{line}" stroke-width="1.5"/>',
-             f'<text x="56" y="58" font-family="Consolas, monospace" font-size="16" letter-spacing="5" fill="{accent}">TECH STACK</text>',
+             f'<text x="56" y="58" font-family="Consolas, monospace" font-size="16" letter-spacing="5" fill="{accent}">{"STACK CÔNG NGHỆ" if os.environ.get("LANG")=="vi" else "TECH STACK"}</text>',
              f'<line x1="56" y1="76" x2="{W-56}" y2="76" stroke="{line}"/>']
     y = 122
     for label, items in ROWS:

@@ -74,7 +74,7 @@ def profile(dark=True):
   <path d="M 46 {y_pac + 214 + extra} L 28 {y_pac + 214 + extra} L 28 {y_pac + 196 + extra}"/>
   <path d="M 1154 {y_pac + 214 + extra} L 1172 {y_pac + 214 + extra} L 1172 {y_pac + 196 + extra}"/>
 </g>
-<text x="56" y="{y_pac + 8}" font-family="Consolas, monospace" font-size="16" letter-spacing="5" fill="{accent}">CONTRIBUTIONS</text>
+<text x="56" y="{y_pac + 8}" font-family="Consolas, monospace" font-size="16" letter-spacing="5" fill="{accent}">{"ĐÓNG GÓP" if os.environ.get("LANG")=="vi" else "CONTRIBUTIONS"}</text>
 {pac_svg}
 
 
@@ -84,13 +84,14 @@ def profile(dark=True):
   <rect x="604" y="{y_pac + 226 + extra}" width="196" height="40" rx="20" fill="none" stroke="{accent}" stroke-opacity="0.5"/>
   <text x="702" y="{y_pac + 252 + extra}" font-size="16" fill="{sub}" text-anchor="middle">Buy Me a Coffee</text>
   <clipPath id="thanks-clip"><rect x="318" y="{y_pac + 292 + extra}" width="0" height="34"><animate attributeName="width" dur="7s" repeatCount="indefinite" keyTimes="0;0.55;0.85;1" values="0;564;564;0"/></rect></clipPath>
-  <text x="318" y="{y_pac + 316 + extra}" font-size="19" fill="{sub}" clip-path="url(#thanks-clip)">Thanks for visiting! Feel free to reach out to collaborate.</text>
+  <text x="318" y="{y_pac + 316 + extra}" font-size="19" fill="{sub}" clip-path="url(#thanks-clip)">{"Cảm ơn bạn đã ghé thăm! Hãy liên hệ để cùng hợp tác." if os.environ.get("LANG")=="vi" else "Thanks for visiting! Feel free to reach out to collaborate."}</text>
 </g>
 <rect x="1" y="1" width="1198" height="{H-2}" rx="18" fill="none" stroke="url(#border-grad)" stroke-width="1.5"/></svg>'''
 
 
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else "."
+    prefix = "profile-vi" if os.environ.get("LANG") == "vi" else "profile"
     os.makedirs(out, exist_ok=True)
     y_pac = 1496
     import datetime
@@ -101,7 +102,7 @@ def main():
               ("pill-paypal", 438, y_pac + 226 + extra, 150, 40), ("mid-gap", 588, y_pac + 226 + extra, 16, 40),
               ("pill-coffee", 604, y_pac + 226 + extra, 196, 40), ("mid-right", 800, y_pac + 226 + extra, 400, 40),
               ("bottom", 0, y_pac + 266 + extra, 1200, 106)]
-    for dark, name in [(True, "profile-dark.svg"), (False, "profile-light.svg")]:
+    for dark, name in [(True, f"{prefix}-dark.svg"), (False, f"{prefix}-light.svg")]:
         full = profile(dark)
         open(os.path.join(out, name), "w", encoding="utf-8").write(full)
         print("wrote", name)
@@ -115,7 +116,7 @@ def main():
             content = body if sname == "top" else small
             svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
                    f'viewBox="{x} {y} {w} {h}">{content}</svg>')
-            open(os.path.join(out, f"profile-{sname}-{mode}.svg"), "w", encoding="utf-8").write(svg)
+            open(os.path.join(out, f"{prefix}-{sname}-{mode}.svg"), "w", encoding="utf-8").write(svg)
         print("wrote slices", mode)
 
 

@@ -193,8 +193,15 @@ def hero(stats, avatar, dark=True):
     subtitle_fade = fade("1;1;1;1;0;0;0;1;1")
     portrait_fade = fade("1;1;1;1;0.10;0.10;1;1;1")
 
+    vi = os.environ.get("LANG") == "vi"
+    role = "Lập trình viên phần mềm" if vi else "Software Developer"
+    about1 = "Đam mê xây dựng ứng dụng và khám phá công nghệ mới —" if vi else "Passionate about building applications and exploring new"
+    about2 = "học qua thực hành, giải quyết vấn đề một cách thực tế." if vi else "technologies — learning by doing, solving problems practically."
     items = [("REPOSITORIES", stats["repos"]), ("FOLLOWERS", stats["followers"]),
              ("TOTAL STARS", stats.get("stars", 3)), ("YEARS ON GITHUB", stats.get("years", 4))]
+    if vi:
+        items = [("REPO", stats["repos"]), ("NGƯỜI THEO DÕI", stats["followers"]),
+                 ("TỔNG SAO", stats.get("stars", 3)), ("NĂM TRÊN GITHUB", stats.get("years", 4))]
     stat_svg = []
     for idx, (label, val) in enumerate(items):
         x = 72 + idx * 272
@@ -212,10 +219,10 @@ def hero(stats, avatar, dark=True):
 <g opacity="1">{subtitle_fade}<text x="76" y="122" font-family="Consolas, monospace" font-size="17" letter-spacing="6" fill="#ff2d55">HELLO, WORLD. I&#8217;M</text></g>
 {wordmark}
 <g opacity="1">{subtitle_fade}
-<text x="76" y="272" font-family="Arial, sans-serif" font-size="27" font-weight="600" fill="{ink}">Software Developer</text>
+<text x="76" y="272" font-family="Arial, sans-serif" font-size="27" font-weight="600" fill="{ink}">{role}</text>
 <text x="76" y="310" font-family="Consolas, monospace" font-size="19" fill="{sub}">Phu Tho - Viet Nam</text>
-<text x="76" y="352" font-family="Arial, sans-serif" font-size="19" fill="{sub}">Passionate about building applications and exploring new</text>
-<text x="76" y="380" font-family="Arial, sans-serif" font-size="19" fill="{sub}">technologies — learning by doing, solving problems practically.</text>
+<text x="76" y="352" font-family="Arial, sans-serif" font-size="19" fill="{sub}">{about1}</text>
+<text x="76" y="380" font-family="Arial, sans-serif" font-size="19" fill="{sub}">{about2}</text>
 </g>
 <circle cx="905" cy="215" r="186" fill="none" stroke="{line}" stroke-width="2"/>
 <g><animateTransform attributeName="transform" type="rotate" from="0 905 215" to="360 905 215" dur="24s" repeatCount="indefinite"/>

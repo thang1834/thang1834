@@ -102,6 +102,11 @@ def telemetry(months, s, dark=True):
         ("TIME IN ORBIT", f"{s['active']}", "ACTIVE DAYS"),
         ("LONGEST BURN", f"{s['longest']}", "DAY STREAK"),
         ("PAYLOAD", f"{s['prs_merged']:,}", "PRS MERGED"),
+    ] if os.environ.get("LANG") != "vi" else [
+        ("QUÃNG ĐƯỜNG", f"{s['total']:,}", "ĐÓNG GÓP · 12 THÁNG"),
+        ("THỜI GIAN QUỸ ĐẠO", f"{s['active']}", "NGÀY HOẠT ĐỘNG"),
+        ("CHUỖI DÀI NHẤT", f"{s['longest']}", "NGÀY LIÊN TỤC"),
+        ("TẢI TRỌNG", f"{s['prs_merged']:,}", "PR ĐÃ GỘP"),
     ]
     cell_svg = []
     for i, (label, val, unit) in enumerate(cells):
@@ -131,7 +136,7 @@ def telemetry(months, s, dark=True):
 <rect width="{W}" height="{H}" rx="18" fill="{bg}"/>
 <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="18" fill="none" stroke="{line}" stroke-width="1.5"/>
 {corner(28, 28, 1, 1)}{corner(W - 28, 28, -1, 1)}{corner(28, H - 28, 1, -1)}{corner(W - 28, H - 28, -1, -1)}
-<text x="56" y="64" font-family="Consolas, monospace" font-size="16" letter-spacing="5" fill="{accent}">MISSION TELEMETRY</text>
+<text x="56" y="64" font-family="Consolas, monospace" font-size="16" letter-spacing="5" fill="{accent}">{"TELEMETRY NHIỆM VỤ" if os.environ.get("LANG")=="vi" else "MISSION TELEMETRY"}</text>
 <line x1="56" y1="82" x2="{W - 56}" y2="82" stroke="{line}" stroke-width="1"/>
 {''.join(rings)}{''.join(spokes)}
 <polygon points="{poly}" fill="{fill}" fill-opacity="0.14" stroke="{accent}" stroke-width="2.5" stroke-linejoin="round"/>
@@ -139,7 +144,7 @@ def telemetry(months, s, dark=True):
 {''.join(labels)}
 <text x="{cx}" y="{H - 34}" text-anchor="middle" font-family="Consolas, monospace" font-size="12" letter-spacing="3" fill="{sub}">ORBIT · CONTRIBUTIONS PER MONTH</text>
 {''.join(cell_svg)}
-<text x="586" y="412" font-family="Consolas, monospace" font-size="13" letter-spacing="4" fill="{sub}">CORE STACK COMPOSITION</text>
+<text x="586" y="412" font-family="Consolas, monospace" font-size="13" letter-spacing="4" fill="{sub}">{"THÀNH PHẦN STACK CHÍNH" if os.environ.get("LANG")=="vi" else "CORE STACK COMPOSITION"}</text>
 {''.join(bar)}
 </svg>'''
 
