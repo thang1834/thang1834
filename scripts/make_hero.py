@@ -14,13 +14,23 @@ import urllib.request
 from PIL import Image, ImageEnhance
 
 USER = "thang1834"
-FALLBACK = {"repos": 26, "prs_merged": 988, "contributions": 6809, "followers": 24}
+FALLBACK = {"repos": 43, "prs_merged": 990, "contributions": 6809, "followers": 24}
 
 
 def fetch_stats():
     stats = dict(FALLBACK)
     token = os.environ.get("GITHUB_TOKEN", "")
     headers = {"Accept": "application/vnd.github+json", "User-Agent": "profile-hero"}
+    try:
+        import re as _re
+        req = urllib.request.Request(f"https://github.com/users/{USER}/contributions",
+                                     headers={"User-Agent": "Mozilla/5.0"})
+        html = urllib.request.urlopen(req, timeout=30).read().decode()
+        pairs = _re.findall(r'>(No|\d+) contributions? on', html)
+        if len(pairs) > 300:
+            stats["contributions"] = sum(0 if n == "No" else int(n) for n in pairs)
+    except Exception as e:
+        print("contributions page fallback:", e)
     if token:
         headers["Authorization"] = f"Bearer {token}"
 
@@ -31,7 +41,6 @@ def fetch_stats():
 
     try:
         u = get(f"https://api.github.com/users/{USER}")
-        stats["repos"] = u["public_repos"]
         stats["followers"] = u["followers"]
     except Exception as e:
         print("user stats fallback:", e)

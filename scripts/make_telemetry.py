@@ -11,7 +11,7 @@ import urllib.request
 USER = "thang1834"
 FALLBACK_MONTHS = {1: 165, 2: 23, 3: 9, 4: 27, 5: 168, 6: 149, 7: 119,
                    8: 35, 9: 28, 10: 229, 11: 4678, 12: 1096}
-FALLBACK = {"total": 6809, "active": 153, "longest": 32, "prs_merged": 988,
+FALLBACK = {"total": 6809, "active": 153, "longest": 32, "prs_merged": 990,
             "followers": 24, "years": 4}
 
 
