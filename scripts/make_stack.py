@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""Tech stack card matching hero/telemetry style."""
+import os
+import sys
+
+ROWS = [
+    ("CORE", ["Rust", "Python", "TypeScript", "Vue.js", "Go", "Java", "C#"]),
+    ("FRAMEWORKS", ["Spring Boot", "Nuxt.js", "Node.js", ".NET"]),
+    ("AI & OCR", ["RapidOCR", "PaddleOCR", "ONNX Runtime", "OpenCV", "LLM Agents", "MCP"]),
+    ("DATA & DEVOPS", ["Postgres", "Docker", "Cloudflare", "Playwright", "Pytest"]),
+]
+
+
+def stack(dark=True):
+    W, H = 1200, 372
+    if dark:
+        bg, ink, sub, line, accent = "#050a14", "#e6f2fb", "#7d9bb5", "#17324a", "#7cc7e8"
+        pill, pill_line = "#0a1424", "#1d3a56"
+    else:
+        bg, ink, sub, line, accent = "#f6f8fa", "#10222e", "#4d6a7a", "#c3d5df", "#0969da"
+        pill, pill_line = "#ffffff", "#c3d5df"
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
+             f'<rect width="{W}" height="{H}" rx="18" fill="{bg}"/>',
+             f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="18" fill="none" stroke="{line}" stroke-width="1.5"/>',
+             f'<text x="56" y="58" font-family="Consolas, monospace" font-size="16" letter-spacing="5" fill="{accent}">TECH STACK</text>',
+             f'<line x1="56" y1="76" x2="{W-56}" y2="76" stroke="{line}"/>']
+    y = 122
+    for label, items in ROWS:
+        parts.append(f'<text x="56" y="{y+6}" font-family="Consolas, monospace" font-size="13" letter-spacing="3" fill="{sub}">{label}</text>')
+        x = 252
+        for it in items:
+            w = 30 + len(it) * 10.5
+            parts.append(f'<rect x="{x:.0f}" y="{y-20}" width="{w:.0f}" height="38" rx="19" fill="{pill}" stroke="{pill_line}"/>')
+            parts.append(f'<circle cx="{x+18:.0f}" cy="{y-1}" r="3" fill="{accent}"/>')
+            parts.append(f'<text x="{x+30:.0f}" y="{y+5}" font-family="Consolas, monospace" font-size="16" fill="{ink}">{it}</text>')
+            x += w + 14
+        y += 64
+    parts.append('</svg>')
+    return "\n".join(parts)
+
+
+def main():
+    out = sys.argv[1] if len(sys.argv) > 1 else "."
+    os.makedirs(out, exist_ok=True)
+    for dark, name in [(True, "stack-dark.svg"), (False, "stack-light.svg")]:
+        open(os.path.join(out, name), "w", encoding="utf-8").write(stack(dark))
+        print("wrote", name)
+
+
+if __name__ == "__main__":
+    main()

@@ -101,8 +101,8 @@ def dot_portrait(path, cx, cy, radius, dark=True):
 def hero(stats, avatar, dark=True):
     W, H = 1200, 520
     if dark:
-        bg, panel, ink, sub, line, accent = "#0a0f1e", "#0d1428", "#e8edf7", "#8b98b8", "#1d2a4a", "#3fb950"
-        grid = "#16203c"
+        bg, panel, ink, sub, line, accent = "#050a14", "#050a14", "#e8edf7", "#8b98b8", "#17324a", "#3fb950"
+        grid = "#0d1b2e"
     else:
         bg, panel, ink, sub, line, accent = "#f6f8fa", "#ffffff", "#1f2328", "#59636e", "#d1d9e0", "#1a7f37"
         grid = "#e3e9f0"
