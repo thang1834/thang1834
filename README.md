@@ -1,7 +1,7 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/thang1834/thang1834/main/assets/profile-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/thang1834/thang1834/main/assets/profile-light.svg">
-  <img alt="Thang Duc Nguyen — profile" src="https://raw.githubusercontent.com/thang1834/thang1834/main/assets/profile-dark.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/thang1834/thang1834/main/assets/profile-dark.svg?v=4">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/thang1834/thang1834/main/assets/profile-light.svg?v=4">
+  <img alt="Thang Duc Nguyen — profile" src="https://raw.githubusercontent.com/thang1834/thang1834/main/assets/profile-dark.svg?v=4" width="100%">
 </picture>
 
 <div align="center">
