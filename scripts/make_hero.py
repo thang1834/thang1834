@@ -148,7 +148,7 @@ def hero(stats, avatar, dark=True):
 <rect width="{W}" height="{H}" rx="24" fill="{bg}"/>
 {''.join(grid_lines)}
 <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="24" fill="none" stroke="{line}" stroke-width="2"/>
-<text x="72" y="72" font-family="Consolas, monospace" font-size="16" letter-spacing="5" fill="{sub}">THANG1834 / LIVING IDENTITY</text>
+<text x="72" y="72" font-family="Consolas, monospace" font-size="16" letter-spacing="5" fill="{sub}">THANG1834</text>
 <text x="{W - 72}" y="72" text-anchor="end" font-family="Consolas, monospace" font-size="16" letter-spacing="2" fill="{sub}">@thang1834</text>
 <g opacity="1">{subtitle_fade}<text x="76" y="122" font-family="Consolas, monospace" font-size="17" letter-spacing="6" fill="#ff2d55">HELLO, WORLD. I&#8217;M</text></g>
 {wordmark}
