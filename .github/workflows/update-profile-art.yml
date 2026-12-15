@@ -19,6 +19,7 @@ jobs:
       - name: regenerate hero and telemetry
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_PAT: ${{ secrets.PROFILE_PAT }}
         run: |
           python3 scripts/make_hero.py assets/avatar.png assets
           python3 scripts/make_telemetry.py assets
