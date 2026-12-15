@@ -2,6 +2,7 @@
 """Generate Mission Telemetry SVG from public contribution calendar."""
 import collections
 import datetime
+import json
 import math
 import os
 import re
@@ -45,6 +46,19 @@ def fetch():
         print("contributions fallback:", e)
     if os.environ.get("PRS_MERGED"):
         stats["prs_merged"] = int(os.environ["PRS_MERGED"])
+    # Followers from the public API so CREW stays fresh like the hero card;
+    # FALLBACK only covers offline runs.
+    try:
+        headers = {"Accept": "application/vnd.github+json",
+                   "User-Agent": "profile-telemetry"}
+        if os.environ.get("GITHUB_TOKEN"):
+            headers["Authorization"] = f"Bearer {os.environ['GITHUB_TOKEN']}"
+        req = urllib.request.Request(
+            f"https://api.github.com/users/{USER}", headers=headers)
+        with urllib.request.urlopen(req, timeout=20) as r:
+            stats["followers"] = json.load(r)["followers"]
+    except Exception as e:
+        print("followers fallback:", e)
     return months, stats
 
 

@@ -49,17 +49,12 @@ def fetch_stats():
     # from FALLBACK / PRS_MERGED env instead of letting it drop.
     if os.environ.get("PRS_MERGED"):
         stats["prs_merged"] = int(os.environ["PRS_MERGED"])
-    if token:
-        try:
-            q = {"query": "query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{totalContributions}}}}",
-                 "variables": {"login": USER}}
-            req = urllib.request.Request("https://api.github.com/graphql",
-                                         data=json.dumps(q).encode(), headers=headers)
-            with urllib.request.urlopen(req, timeout=20) as r:
-                d = json.load(r)
-            stats["contributions"] = d["data"]["user"]["contributionsCollection"]["contributionCalendar"]["totalContributions"]
-        except Exception as e:
-            print("contributions fallback:", e)
+    # Contributions deliberately come from the public contributions page
+    # above, the same source make_telemetry.py uses. Do NOT override with
+    # GraphQL contributionsCollection: in GitHub Actions the token viewer
+    # is the actions bot, so that total excludes thang1834's private
+    # contributions and disagrees with the telemetry card (observed
+    # 2026-12-15: hero 6,793 vs telemetry 6,827 in the same run).
     return stats
 
 
