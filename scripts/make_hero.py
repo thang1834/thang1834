@@ -143,7 +143,7 @@ def hero(stats, avatar, dark=True):
         stat_svg.append(f'<text x="{x}" y="486" font-family="Arial, sans-serif" font-size="44" font-weight="700" fill="{ink}">{val:,}</text>')
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
-<defs><pattern id="dotpat" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="2.3" fill="{ink}"/></pattern></defs>
+<defs><pattern id="dotpat" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="2.3" fill="{ink}"/></pattern><clipPath id="portraitclip"><circle cx="905" cy="215" r="172"/></clipPath><linearGradient id="scanglow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff2d55" stop-opacity="0"/><stop offset="0.85" stop-color="#ff2d55" stop-opacity="0.16"/><stop offset="1" stop-color="#ff2d55" stop-opacity="0.30"/></linearGradient></defs>
 <rect width="{W}" height="{H}" rx="24" fill="{bg}"/>
 {''.join(grid_lines)}
 <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="24" fill="none" stroke="{line}" stroke-width="2"/>
@@ -161,6 +161,13 @@ def hero(stats, avatar, dark=True):
 <circle cx="905" cy="215" r="172" fill="{panel}" stroke="{accent}" stroke-width="1.5" stroke-dasharray="4 7" opacity="0.95"><animateTransform attributeName="transform" type="rotate" from="360 905 215" to="0 905 215" dur="90s" repeatCount="indefinite"/></circle>
 <g opacity="1">{portrait_fade}
 {portrait}
+</g>
+<g clip-path="url(#portraitclip)">
+<g><animateTransform attributeName="transform" type="translate" dur="6s" repeatCount="indefinite" keyTimes="0;0.82;1" values="0 -205;0 205;0 205" calcMode="spline" keySplines="0.45 0 0.55 1;0 0 1 1"/>
+<rect x="733" y="125" width="344" height="90" fill="url(#scanglow)"/>
+<rect x="733" y="213.5" width="344" height="3" fill="#ff2d55" opacity="0.95"/>
+<rect x="733" y="212" width="344" height="6" fill="#ff2d55" opacity="0.25"/>
+</g>
 </g>
 <line x1="72" y1="408" x2="{W - 72}" y2="408" stroke="{line}" stroke-width="1.5"/>
 {''.join(stat_svg)}
