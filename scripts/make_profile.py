@@ -119,8 +119,8 @@ def profile(dark=True):
   <rect x="604" y="{y_pac + 226 + extra}" width="196" height="40" rx="20" fill="none" stroke="{accent}" stroke-opacity="0.5"/>
   <g transform="translate(623 {y_pac + 237 + extra}) scale(0.75)"><path fill="{coffee_color}" d="{COFFEE_PATH}"/></g>
   <text x="715" y="{y_pac + 252 + extra}" font-size="16" fill="{sub}" text-anchor="middle">Buy Me a Coffee</text>
-  <clipPath id="thanks-clip"><rect x="270" y="{y_pac + 292 + extra}" width="0" height="34"><animate attributeName="width" dur="7s" repeatCount="indefinite" keyTimes="0;0.55;0.85;1" values="0;660;660;0"/></rect></clipPath>
-  <text x="270" y="{y_pac + 316 + extra}" font-size="19" fill="{sub}" clip-path="url(#thanks-clip)">{"Cảm ơn bạn đã ghé thăm! Hãy liên hệ để cùng hợp tác." if os.environ.get("LANG")=="vi" else "Thanks for visiting! Feel free to reach out to collaborate."}</text>
+  <clipPath id="thanks-clip"><rect x="255" y="{y_pac + 292 + extra}" width="0" height="34"><animate attributeName="width" dur="7s" repeatCount="indefinite" keyTimes="0;0.55;0.85;1" values="0;690;690;0"/></rect></clipPath>
+  <text x="255" y="{y_pac + 316 + extra}" font-size="19" fill="{sub}" clip-path="url(#thanks-clip)">{"Cảm ơn bạn đã ghé thăm! Hãy liên hệ để cùng hợp tác." if os.environ.get("LANG")=="vi" else "Thanks for visiting! Feel free to reach out to collaborate."}</text>
 </g>
 {lang_pill}
 <rect x="1" y="1" width="1198" height="{H-2}" rx="18" fill="none" stroke="url(#border-grad)" stroke-width="1.5"/></svg>'''
