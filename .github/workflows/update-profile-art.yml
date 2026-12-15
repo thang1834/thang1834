@@ -25,11 +25,12 @@ jobs:
           python3 scripts/make_telemetry.py assets
           python3 scripts/make_stack.py assets
           python3 scripts/make_profile.py assets
+          LANG=vi python3 scripts/make_profile.py assets
       - name: commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          sed -i "s/?v=[0-9]*/?v=$(date +%s)/g" README.md
-          git add assets/*.svg README.md
+          sed -i "s/?v=[0-9]*/?v=$(date +%s)/g" README.md README-vi.md
+          git add assets/*.svg README.md README-vi.md
           git diff --cached --quiet || git commit -m "chore: refresh profile artwork stats"
           git push
