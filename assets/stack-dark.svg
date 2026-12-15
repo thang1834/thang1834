@@ -4,75 +4,75 @@
 <text x="56" y="58" font-family="Consolas, monospace" font-size="16" letter-spacing="5" fill="#7cc7e8">TECH STACK</text>
 <line x1="56" y1="76" x2="1144" y2="76" stroke="#17324a"/>
 <text x="56" y="128" font-family="Consolas, monospace" font-size="13" letter-spacing="3" fill="#7d9bb5">CORE</text>
-<rect x="252" y="102" width="72" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
-<circle cx="270" cy="121" r="3" fill="#7cc7e8"/>
-<text x="282" y="127" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">Rust</text>
-<rect x="338" y="102" width="93" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
-<circle cx="356" cy="121" r="3" fill="#7cc7e8"/>
-<text x="368" y="127" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">Python</text>
-<rect x="445" y="102" width="135" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
-<circle cx="463" cy="121" r="3" fill="#7cc7e8"/>
-<text x="475" y="127" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">TypeScript</text>
-<rect x="594" y="102" width="93" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
-<circle cx="612" cy="121" r="3" fill="#7cc7e8"/>
-<text x="624" y="127" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">Vue.js</text>
-<rect x="701" y="102" width="51" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
-<circle cx="719" cy="121" r="3" fill="#7cc7e8"/>
-<text x="731" y="127" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">Go</text>
-<rect x="766" y="102" width="72" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
-<circle cx="784" cy="121" r="3" fill="#7cc7e8"/>
-<text x="796" y="127" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">Java</text>
-<rect x="852" y="102" width="51" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
-<circle cx="870" cy="121" r="3" fill="#7cc7e8"/>
-<text x="882" y="127" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">C#</text>
+<rect x="252" y="102" width="90" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
+<circle cx="274" cy="121" r="3" fill="#7cc7e8"/>
+<text x="288" y="127" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">Rust</text>
+<rect x="356" y="102" width="111" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
+<circle cx="378" cy="121" r="3" fill="#7cc7e8"/>
+<text x="392" y="127" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">Python</text>
+<rect x="481" y="102" width="153" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
+<circle cx="503" cy="121" r="3" fill="#7cc7e8"/>
+<text x="517" y="127" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">TypeScript</text>
+<rect x="648" y="102" width="111" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
+<circle cx="670" cy="121" r="3" fill="#7cc7e8"/>
+<text x="684" y="127" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">Vue.js</text>
+<rect x="773" y="102" width="69" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
+<circle cx="795" cy="121" r="3" fill="#7cc7e8"/>
+<text x="809" y="127" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">Go</text>
+<rect x="856" y="102" width="90" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
+<circle cx="878" cy="121" r="3" fill="#7cc7e8"/>
+<text x="892" y="127" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">Java</text>
+<rect x="960" y="102" width="69" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
+<circle cx="982" cy="121" r="3" fill="#7cc7e8"/>
+<text x="996" y="127" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">C#</text>
 <text x="56" y="192" font-family="Consolas, monospace" font-size="13" letter-spacing="3" fill="#7d9bb5">FRAMEWORKS</text>
-<rect x="252" y="166" width="146" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
-<circle cx="270" cy="185" r="3" fill="#7cc7e8"/>
-<text x="282" y="191" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">Spring Boot</text>
-<rect x="412" y="166" width="104" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
-<circle cx="430" cy="185" r="3" fill="#7cc7e8"/>
-<text x="442" y="191" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">Nuxt.js</text>
-<rect x="529" y="166" width="104" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
-<circle cx="547" cy="185" r="3" fill="#7cc7e8"/>
-<text x="559" y="191" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">Node.js</text>
-<rect x="646" y="166" width="72" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
-<circle cx="664" cy="185" r="3" fill="#7cc7e8"/>
-<text x="676" y="191" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">.NET</text>
+<rect x="252" y="166" width="164" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
+<circle cx="274" cy="185" r="3" fill="#7cc7e8"/>
+<text x="288" y="191" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">Spring Boot</text>
+<rect x="430" y="166" width="122" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
+<circle cx="452" cy="185" r="3" fill="#7cc7e8"/>
+<text x="466" y="191" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">Nuxt.js</text>
+<rect x="565" y="166" width="122" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
+<circle cx="587" cy="185" r="3" fill="#7cc7e8"/>
+<text x="601" y="191" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">Node.js</text>
+<rect x="700" y="166" width="90" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
+<circle cx="722" cy="185" r="3" fill="#7cc7e8"/>
+<text x="736" y="191" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">.NET</text>
 <text x="56" y="256" font-family="Consolas, monospace" font-size="13" letter-spacing="3" fill="#7d9bb5">AI &amp; OCR</text>
-<rect x="252" y="230" width="114" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
-<circle cx="270" cy="249" r="3" fill="#7cc7e8"/>
-<text x="282" y="255" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">RapidOCR</text>
-<rect x="380" y="230" width="124" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
-<circle cx="398" cy="249" r="3" fill="#7cc7e8"/>
-<text x="410" y="255" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">PaddleOCR</text>
-<rect x="518" y="230" width="156" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
-<circle cx="536" cy="249" r="3" fill="#7cc7e8"/>
-<text x="548" y="255" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">ONNX Runtime</text>
-<rect x="688" y="230" width="93" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
-<circle cx="706" cy="249" r="3" fill="#7cc7e8"/>
-<text x="718" y="255" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">OpenCV</text>
-<rect x="796" y="230" width="135" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
-<circle cx="814" cy="249" r="3" fill="#7cc7e8"/>
-<text x="826" y="255" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">LLM Agents</text>
-<rect x="944" y="230" width="62" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
-<circle cx="962" cy="249" r="3" fill="#7cc7e8"/>
-<text x="974" y="255" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">MCP</text>
+<rect x="252" y="230" width="132" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
+<circle cx="274" cy="249" r="3" fill="#7cc7e8"/>
+<text x="288" y="255" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">RapidOCR</text>
+<rect x="398" y="230" width="142" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
+<circle cx="420" cy="249" r="3" fill="#7cc7e8"/>
+<text x="434" y="255" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">PaddleOCR</text>
+<rect x="554" y="230" width="174" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
+<circle cx="576" cy="249" r="3" fill="#7cc7e8"/>
+<text x="590" y="255" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">ONNX Runtime</text>
+<rect x="742" y="230" width="111" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
+<circle cx="764" cy="249" r="3" fill="#7cc7e8"/>
+<text x="778" y="255" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">OpenCV</text>
+<rect x="868" y="230" width="153" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
+<circle cx="890" cy="249" r="3" fill="#7cc7e8"/>
+<text x="904" y="255" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">LLM Agents</text>
+<rect x="1034" y="230" width="80" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
+<circle cx="1056" cy="249" r="3" fill="#7cc7e8"/>
+<text x="1070" y="255" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">MCP</text>
 <text x="56" y="320" font-family="Consolas, monospace" font-size="13" letter-spacing="3" fill="#7d9bb5">DATA &amp; DEVOPS</text>
-<rect x="252" y="294" width="114" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
-<circle cx="270" cy="313" r="3" fill="#7cc7e8"/>
-<text x="282" y="319" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">Postgres</text>
-<rect x="380" y="294" width="93" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
-<circle cx="398" cy="313" r="3" fill="#7cc7e8"/>
-<text x="410" y="319" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">Docker</text>
-<rect x="487" y="294" width="135" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
-<circle cx="505" cy="313" r="3" fill="#7cc7e8"/>
-<text x="517" y="319" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">Cloudflare</text>
-<rect x="636" y="294" width="135" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
-<circle cx="654" cy="313" r="3" fill="#7cc7e8"/>
-<text x="666" y="319" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">Playwright</text>
-<rect x="785" y="294" width="93" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
-<circle cx="803" cy="313" r="3" fill="#7cc7e8"/>
-<text x="815" y="319" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">Pytest</text>
+<rect x="252" y="294" width="132" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
+<circle cx="274" cy="313" r="3" fill="#7cc7e8"/>
+<text x="288" y="319" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">Postgres</text>
+<rect x="398" y="294" width="111" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
+<circle cx="420" cy="313" r="3" fill="#7cc7e8"/>
+<text x="434" y="319" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">Docker</text>
+<rect x="523" y="294" width="153" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
+<circle cx="545" cy="313" r="3" fill="#7cc7e8"/>
+<text x="559" y="319" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">Cloudflare</text>
+<rect x="690" y="294" width="153" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
+<circle cx="712" cy="313" r="3" fill="#7cc7e8"/>
+<text x="726" y="319" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">Playwright</text>
+<rect x="857" y="294" width="111" height="38" rx="19" fill="#0a1424" stroke="#1d3a56"/>
+<circle cx="879" cy="313" r="3" fill="#7cc7e8"/>
+<text x="893" y="319" font-family="Consolas, monospace" font-size="16" fill="#e6f2fb">Pytest</text>
 <path d="M 46 28 L 28 28 L 28 46" fill="none" stroke="#7cc7e8" stroke-width="2"/>
 <path d="M 1154 28 L 1172 28 L 1172 46" fill="none" stroke="#7cc7e8" stroke-width="2"/>
 <path d="M 46 344 L 28 344 L 28 326" fill="none" stroke="#7cc7e8" stroke-width="2"/>
