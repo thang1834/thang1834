@@ -38,7 +38,7 @@
 <rect x="646" y="166" width="72" height="38" rx="19" fill="#ffffff" stroke="#c3d5df"/>
 <circle cx="664" cy="185" r="3" fill="#0969da"/>
 <text x="676" y="191" font-family="Consolas, monospace" font-size="16" fill="#10222e">.NET</text>
-<text x="56" y="256" font-family="Consolas, monospace" font-size="13" letter-spacing="3" fill="#4d6a7a">AI & OCR</text>
+<text x="56" y="256" font-family="Consolas, monospace" font-size="13" letter-spacing="3" fill="#4d6a7a">AI &amp; OCR</text>
 <rect x="252" y="230" width="114" height="38" rx="19" fill="#ffffff" stroke="#c3d5df"/>
 <circle cx="270" cy="249" r="3" fill="#0969da"/>
 <text x="282" y="255" font-family="Consolas, monospace" font-size="16" fill="#10222e">RapidOCR</text>
@@ -57,7 +57,7 @@
 <rect x="944" y="230" width="62" height="38" rx="19" fill="#ffffff" stroke="#c3d5df"/>
 <circle cx="962" cy="249" r="3" fill="#0969da"/>
 <text x="974" y="255" font-family="Consolas, monospace" font-size="16" fill="#10222e">MCP</text>
-<text x="56" y="320" font-family="Consolas, monospace" font-size="13" letter-spacing="3" fill="#4d6a7a">DATA & DEVOPS</text>
+<text x="56" y="320" font-family="Consolas, monospace" font-size="13" letter-spacing="3" fill="#4d6a7a">DATA &amp; DEVOPS</text>
 <rect x="252" y="294" width="114" height="38" rx="19" fill="#ffffff" stroke="#c3d5df"/>
 <circle cx="270" cy="313" r="3" fill="#0969da"/>
 <text x="282" y="319" font-family="Consolas, monospace" font-size="16" fill="#10222e">Postgres</text>
