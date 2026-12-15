@@ -51,7 +51,7 @@ def profile(dark=True):
     accent = "#7cc7e8" if dark else "#0969da"
     H = y_pac + 240
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="{H}" viewBox="0 0 1200 {H}">
-<rect width="1200" height="{H}" fill="{bg}"/>
+<rect width="1200" height="{H}" fill="{bg}"/><rect x="1" y="1" width="1198" height="{H-2}" rx="18" fill="none" stroke="{accent}" stroke-opacity="0.35"/>
 <g>{hero}</g>
 <g transform="translate(0,{y_stack})">{stack}</g>
 <g transform="translate(0,{y_telem})">{telem}</g>
