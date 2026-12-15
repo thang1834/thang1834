@@ -144,8 +144,6 @@ def main():
               ("bottom", 0, y_pac + 266 + extra, 1200, 106)]
     for dark, name in [(True, f"{prefix}-dark.svg"), (False, f"{prefix}-light.svg")]:
         full = profile(dark)
-        open(os.path.join(out, name), "w", encoding="utf-8").write(full)
-        print("wrote", name)
         body = re.sub(r'^<svg[^>]*>', '', full.strip())
         body = re.sub(r'</svg>$', '', body.strip())
         mode = "dark" if dark else "light"
