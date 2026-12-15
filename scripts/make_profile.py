@@ -54,7 +54,7 @@ def profile(dark=True):
     H = y_pac + 372
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="{H}" viewBox="0 0 1200 {H}">
 <defs><linearGradient id="border-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{accent}" stop-opacity="0.55"/><stop offset="0.5" stop-color="{accent}" stop-opacity="0.15"/><stop offset="1" stop-color="#ff2d55" stop-opacity="0.4"/></linearGradient></defs>
-<rect width="1200" height="{H}" fill="{bg}"/><rect x="1" y="1" width="1198" height="{H-2}" rx="18" fill="none" stroke="url(#border-grad)" stroke-width="1.5"/>
+<rect width="1200" height="{H}" fill="{bg}"/>
 <g>{hero}</g>
 <g transform="translate(0,{y_stack})">{stack}</g>
 <g transform="translate(0,{y_telem})">{telem}</g>
@@ -76,7 +76,7 @@ def profile(dark=True):
   <clipPath id="thanks-clip"><rect x="318" y="{y_pac + 292}" width="0" height="34"><animate attributeName="width" dur="7s" repeatCount="indefinite" keyTimes="0;0.55;0.85;1" values="0;564;564;0"/></rect></clipPath>
   <text x="318" y="{y_pac + 316}" font-size="19" fill="{sub}" clip-path="url(#thanks-clip)">Thanks for visiting! Feel free to reach out to collaborate.</text>
 </g>
-</svg>'''
+<rect x="1" y="1" width="1198" height="{H-2}" rx="18" fill="none" stroke="url(#border-grad)" stroke-width="1.5"/></svg>'''
 
 
 def main():
