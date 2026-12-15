@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="106" viewBox="0 1762 1200 106"><defs><linearGradient id="border-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cc7e8" stop-opacity="0.55"/><stop offset="0.5" stop-color="#7cc7e8" stop-opacity="0.15"/><stop offset="1" stop-color="#ff2d55" stop-opacity="0.4"/></linearGradient></defs><rect width="1200" height="1868" fill="#050a14"/><g font-family="Consolas, monospace">
-  <rect x="438" y="1722" width="150" height="40" rx="20" fill="none" stroke="#7cc7e8" stroke-opacity="0.5"/>
-  <text x="513" y="1748" font-size="16" fill="#7d9bb5" text-anchor="middle">PayPal</text>
-  <rect x="604" y="1722" width="196" height="40" rx="20" fill="none" stroke="#7cc7e8" stroke-opacity="0.5"/>
-  <text x="702" y="1748" font-size="16" fill="#7d9bb5" text-anchor="middle">Buy Me a Coffee</text>
-  <clipPath id="thanks-clip"><rect x="318" y="1788" width="0" height="34"><animate attributeName="width" dur="7s" repeatCount="indefinite" keyTimes="0;0.55;0.85;1" values="0;564;564;0"/></rect></clipPath>
-  <text x="318" y="1812" font-size="19" fill="#7d9bb5" clip-path="url(#thanks-clip)">Cảm ơn bạn đã ghé thăm! Hãy liên hệ để cùng hợp tác.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="106" viewBox="0 1872 1200 106"><defs><linearGradient id="border-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cc7e8" stop-opacity="0.55"/><stop offset="0.5" stop-color="#7cc7e8" stop-opacity="0.15"/><stop offset="1" stop-color="#ff2d55" stop-opacity="0.4"/></linearGradient></defs><rect width="1200" height="1978" fill="#050a14"/><g font-family="Consolas, monospace">
+  <rect x="438" y="1832" width="150" height="40" rx="20" fill="none" stroke="#7cc7e8" stroke-opacity="0.5"/>
+  <text x="513" y="1858" font-size="16" fill="#7d9bb5" text-anchor="middle">PayPal</text>
+  <rect x="604" y="1832" width="196" height="40" rx="20" fill="none" stroke="#7cc7e8" stroke-opacity="0.5"/>
+  <text x="702" y="1858" font-size="16" fill="#7d9bb5" text-anchor="middle">Buy Me a Coffee</text>
+  <clipPath id="thanks-clip"><rect x="318" y="1898" width="0" height="34"><animate attributeName="width" dur="7s" repeatCount="indefinite" keyTimes="0;0.55;0.85;1" values="0;564;564;0"/></rect></clipPath>
+  <text x="318" y="1922" font-size="19" fill="#7d9bb5" clip-path="url(#thanks-clip)">Cảm ơn bạn đã ghé thăm! Hãy liên hệ để cùng hợp tác.</text>
 </g>
 <g font-family="Consolas, monospace"><text x="214" y="98" font-size="16" letter-spacing="2" fill="#7d9bb5">| EN</text><rect x="272" y="86" width="26" height="16" fill="#012169"/><path d="M272 86 L298 102 M298 86 L272 102" stroke="#fff" stroke-width="3"/><path d="M285 86 V102 M272 94 H298" stroke="#C8102E" stroke-width="4"/></g>
-<rect x="1" y="1" width="1198" height="1866" rx="18" fill="none" stroke="url(#border-grad)" stroke-width="1.5"/></svg>
+<rect x="1" y="1" width="1198" height="1976" rx="18" fill="none" stroke="url(#border-grad)" stroke-width="1.5"/></svg>
