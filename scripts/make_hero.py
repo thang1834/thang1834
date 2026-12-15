@@ -19,6 +19,12 @@ FALLBACK = {"repos": 43, "prs_merged": 993, "contributions": 6809, "followers": 
 
 def fetch_stats():
     stats = dict(FALLBACK)
+    # Years fallback from the known account creation date (2021-09-07),
+    # so it stays right even if the API call below fails.
+    import datetime as _dt
+    _created, _today = _dt.date(2021, 9, 7), _dt.date.today()
+    stats["years"] = _today.year - _created.year - (
+        (_today.month, _today.day) < (_created.month, _created.day))
     token = os.environ.get("GITHUB_TOKEN", "")
     headers = {"Accept": "application/vnd.github+json", "User-Agent": "profile-hero"}
     try:
@@ -49,15 +55,38 @@ def fetch_stats():
             (today.month, today.day) < (created.month, created.day))
     except Exception as e:
         print("user stats fallback:", e)
+    pat = os.environ.get("PROFILE_PAT", "")
     try:
-        repos = get(f"https://api.github.com/users/{USER}/repos?per_page=100&type=owner")
+        # With PROFILE_PAT, /user/repos sees private owned repos too, so
+        # REPOSITORIES and TOTAL STARS both stay fresh. Without it only
+        # public repos are visible: stars still auto-count, but the repo
+        # total (43 incl. private) must keep the verified fallback.
+        repos, page = [], 1
+        while True:
+            if pat:
+                url = ("https://api.github.com/user/repos?affiliation=owner"
+                       f"&per_page=100&page={page}")
+                req = urllib.request.Request(
+                    url, headers={"Accept": "application/vnd.github+json",
+                                  "Authorization": f"Bearer {pat}",
+                                  "User-Agent": "profile-hero"})
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    batch = json.load(r)
+            else:
+                batch = get(f"https://api.github.com/users/{USER}/repos"
+                            f"?per_page=100&type=owner&page={page}")
+            repos += batch
+            if len(batch) < 100:
+                break
+            page += 1
         stats["stars"] = sum(r.get("stargazers_count", 0) for r in repos)
+        if pat and len(repos) >= stats["repos"]:
+            stats["repos"] = len(repos)
     except Exception as e:
-        print("stars fallback:", e)
+        print("stars/repos fallback:", e)
     # PRs merged auto-count: needs a PAT with access to the private repo
     # (repo secret PROFILE_PAT). Without it search only sees public PRs,
     # so keep the verified fallback when the count comes back lower.
-    pat = os.environ.get("PROFILE_PAT", "")
     if pat:
         try:
             req = urllib.request.Request(
