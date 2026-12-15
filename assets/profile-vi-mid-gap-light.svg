@@ -6,5 +6,5 @@
   <clipPath id="thanks-clip"><rect x="318" y="1788" width="0" height="34"><animate attributeName="width" dur="7s" repeatCount="indefinite" keyTimes="0;0.55;0.85;1" values="0;564;564;0"/></rect></clipPath>
   <text x="318" y="1812" font-size="19" fill="#4d6a7a" clip-path="url(#thanks-clip)">Cảm ơn bạn đã ghé thăm! Hãy liên hệ để cùng hợp tác.</text>
 </g>
-<g font-family="Consolas, monospace"><rect x="1046" y="14" width="118" height="36" rx="18" fill="none" stroke="#0969da" stroke-opacity="0.6"/><rect x="1062" y="24" width="26" height="16" fill="#012169"/><path d="M1062 24 L1088 40 M1088 24 L1062 40" stroke="#fff" stroke-width="3"/><path d="M1075 24 V40 M1062 32 H1088" stroke="#C8102E" stroke-width="4"/><text x="1100" y="38" font-size="16" fill="#4d6a7a">EN</text></g>
+<g font-family="Consolas, monospace"><text x="214" y="98" font-size="16" letter-spacing="2" fill="#4d6a7a">| EN</text><rect x="272" y="86" width="26" height="16" fill="#012169"/><path d="M272 86 L298 102 M298 86 L272 102" stroke="#fff" stroke-width="3"/><path d="M285 86 V102 M272 94 H298" stroke="#C8102E" stroke-width="4"/></g>
 <rect x="1" y="1" width="1198" height="1866" rx="18" fill="none" stroke="url(#border-grad)" stroke-width="1.5"/></svg>

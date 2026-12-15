@@ -6,5 +6,5 @@
   <clipPath id="thanks-clip"><rect x="318" y="1788" width="0" height="34"><animate attributeName="width" dur="7s" repeatCount="indefinite" keyTimes="0;0.55;0.85;1" values="0;564;564;0"/></rect></clipPath>
   <text x="318" y="1812" font-size="19" fill="#4d6a7a" clip-path="url(#thanks-clip)">Thanks for visiting! Feel free to reach out to collaborate.</text>
 </g>
-<g font-family="Consolas, monospace"><rect x="1046" y="14" width="118" height="36" rx="18" fill="none" stroke="#0969da" stroke-opacity="0.6"/><rect x="1062" y="24" width="26" height="16" fill="#DA251D"/><path d="M1075 27 l1.8 3.7 4 .6 -2.9 2.8 .7 4 -3.6-1.9 -3.6 1.9 .7-4 -2.9-2.8 4-.6z" fill="#FFDE00"/><text x="1100" y="38" font-size="16" fill="#4d6a7a">VI</text></g>
+<g font-family="Consolas, monospace"><text x="214" y="98" font-size="16" letter-spacing="2" fill="#4d6a7a">| VI</text><rect x="272" y="86" width="26" height="16" fill="#DA251D"/><path d="M285 89 l1.8 3.7 4 .6 -2.9 2.8 .7 4 -3.6-1.9 -3.6 1.9 .7-4 -2.9-2.8 4-.6z" fill="#FFDE00"/></g>
 <rect x="1" y="1" width="1198" height="1866" rx="18" fill="none" stroke="url(#border-grad)" stroke-width="1.5"/></svg>
