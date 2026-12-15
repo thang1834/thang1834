@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Tech stack card matching hero/telemetry style."""
+import json
 import os
 import sys
 
@@ -9,6 +10,14 @@ ROWS = [
     ("AI &amp; OCR", ["RapidOCR", "PaddleOCR", "ONNX Runtime", "OpenCV", "LLM Agents", "MCP"]),
     ("DATA &amp; DEVOPS", ["Postgres", "Docker", "Cloudflare", "Playwright", "Pytest"]),
 ]
+
+
+def load_icons():
+    for p in ["scripts/icons.json", "icons.json",
+              os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons.json")]:
+        if os.path.exists(p):
+            return json.load(open(p))
+    return {}
 
 
 def stack(dark=True):
@@ -28,11 +37,17 @@ def stack(dark=True):
     for label, items in ROWS:
         parts.append(f'<text x="56" y="{y+6}" font-family="Consolas, monospace" font-size="13" letter-spacing="3" fill="{sub}">{label}</text>')
         x = 252
+        icons = load_icons()
         for it in items:
-            w = 48 + len(it) * 10.5
+            icon = icons.get(it)
+            w = (62 if icon else 48) + len(it) * 10.5
             parts.append(f'<rect x="{x:.0f}" y="{y-20}" width="{w:.0f}" height="38" rx="19" fill="{pill}" stroke="{pill_line}"/>')
-            parts.append(f'<circle cx="{x+22:.0f}" cy="{y-1}" r="3" fill="{accent}"/>')
-            parts.append(f'<text x="{x+36:.0f}" y="{y+5}" font-family="Consolas, monospace" font-size="16" fill="{ink}">{it}</text>')
+            if icon:
+                parts.append(f'<g transform="translate({x+15:.0f},{y-10}) scale(0.75)"><path d="{icon["d"]}" fill="{icon["color"]}"/></g>')
+                parts.append(f'<text x="{x+42:.0f}" y="{y+5}" font-family="Consolas, monospace" font-size="16" fill="{ink}">{it}</text>')
+            else:
+                parts.append(f'<circle cx="{x+22:.0f}" cy="{y-1}" r="3" fill="{accent}"/>')
+                parts.append(f'<text x="{x+36:.0f}" y="{y+5}" font-family="Consolas, monospace" font-size="16" fill="{ink}">{it}</text>')
             x += w + 14
         y += 64
     def corner(x, y, dx, dy):
