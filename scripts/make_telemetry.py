@@ -132,7 +132,6 @@ def telemetry(months, s, dark=True):
 <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="18" fill="none" stroke="{line}" stroke-width="1.5"/>
 {corner(28, 28, 1, 1)}{corner(W - 28, 28, -1, 1)}{corner(28, H - 28, 1, -1)}{corner(W - 28, H - 28, -1, -1)}
 <text x="56" y="64" font-family="Consolas, monospace" font-size="16" letter-spacing="5" fill="{accent}">MISSION TELEMETRY</text>
-<text x="{W - 56}" y="64" text-anchor="end" font-family="Consolas, monospace" font-size="14" letter-spacing="3" fill="{sub}">THANG1834 · @thang1834</text>
 <line x1="56" y1="82" x2="{W - 56}" y2="82" stroke="{line}" stroke-width="1"/>
 {''.join(rings)}{''.join(spokes)}
 <polygon points="{poly}" fill="{fill}" fill-opacity="0.14" stroke="{accent}" stroke-width="2.5" stroke-linejoin="round"/>
