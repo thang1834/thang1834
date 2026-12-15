@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="40" viewBox="800 1722 400 40"><defs><linearGradient id="border-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0969da" stop-opacity="0.55"/><stop offset="0.5" stop-color="#0969da" stop-opacity="0.15"/><stop offset="1" stop-color="#ff2d55" stop-opacity="0.4"/></linearGradient></defs><rect width="1200" height="1868" fill="#f6f8fa"/><g font-family="Consolas, monospace">
-  <rect x="438" y="1722" width="150" height="40" rx="20" fill="none" stroke="#0969da" stroke-opacity="0.5"/>
-  <text x="513" y="1748" font-size="16" fill="#4d6a7a" text-anchor="middle">PayPal</text>
-  <rect x="604" y="1722" width="196" height="40" rx="20" fill="none" stroke="#0969da" stroke-opacity="0.5"/>
-  <text x="702" y="1748" font-size="16" fill="#4d6a7a" text-anchor="middle">Buy Me a Coffee</text>
-  <clipPath id="thanks-clip"><rect x="318" y="1788" width="0" height="34"><animate attributeName="width" dur="7s" repeatCount="indefinite" keyTimes="0;0.55;0.85;1" values="0;564;564;0"/></rect></clipPath>
-  <text x="318" y="1812" font-size="19" fill="#4d6a7a" clip-path="url(#thanks-clip)">Thanks for visiting! Feel free to reach out to collaborate.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="40" viewBox="800 1792 400 40"><defs><linearGradient id="border-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0969da" stop-opacity="0.55"/><stop offset="0.5" stop-color="#0969da" stop-opacity="0.15"/><stop offset="1" stop-color="#ff2d55" stop-opacity="0.4"/></linearGradient></defs><rect width="1200" height="1938" fill="#f6f8fa"/><g font-family="Consolas, monospace">
+  <rect x="438" y="1792" width="150" height="40" rx="20" fill="none" stroke="#0969da" stroke-opacity="0.5"/>
+  <text x="513" y="1818" font-size="16" fill="#4d6a7a" text-anchor="middle">PayPal</text>
+  <rect x="604" y="1792" width="196" height="40" rx="20" fill="none" stroke="#0969da" stroke-opacity="0.5"/>
+  <text x="702" y="1818" font-size="16" fill="#4d6a7a" text-anchor="middle">Buy Me a Coffee</text>
+  <clipPath id="thanks-clip"><rect x="318" y="1858" width="0" height="34"><animate attributeName="width" dur="7s" repeatCount="indefinite" keyTimes="0;0.55;0.85;1" values="0;564;564;0"/></rect></clipPath>
+  <text x="318" y="1882" font-size="19" fill="#4d6a7a" clip-path="url(#thanks-clip)">Thanks for visiting! Feel free to reach out to collaborate.</text>
 </g>
-<rect x="1" y="1" width="1198" height="1866" rx="18" fill="none" stroke="url(#border-grad)" stroke-width="1.5"/></svg>
+<rect x="1" y="1" width="1198" height="1936" rx="18" fill="none" stroke="url(#border-grad)" stroke-width="1.5"/></svg>
