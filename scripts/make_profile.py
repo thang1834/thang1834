@@ -16,6 +16,9 @@ def inner(svg, prefix):
     for idv in set(re.findall(r'id="([^"]+)"', body)):
         body = body.replace(f'id="{idv}"', f'id="{prefix}-{idv}"')
         body = body.replace(f'url(#{idv})', f'url(#{prefix}-{idv})')
+    # seamless: drop per-section card borders/backgrounds, one panel only
+    body = re.sub(r'<rect[^>]*fill="none" stroke="[^"]*"[^>]*/>', '', body)
+    body = re.sub(r'<rect width="1200" height="\d+" rx="18" fill="[^"]*"/>', '', body)
     return body
 
 
