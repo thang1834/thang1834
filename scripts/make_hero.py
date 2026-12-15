@@ -14,7 +14,7 @@ import urllib.request
 from PIL import Image, ImageEnhance
 
 USER = "thang1834"
-FALLBACK = {"repos": 43, "prs_merged": 990, "contributions": 6809, "followers": 24}
+FALLBACK = {"repos": 43, "prs_merged": 993, "contributions": 6809, "followers": 24}
 
 
 def fetch_stats():
@@ -42,8 +42,34 @@ def fetch_stats():
     try:
         u = get(f"https://api.github.com/users/{USER}")
         stats["followers"] = u["followers"]
+        import datetime
+        created = datetime.date.fromisoformat(u["created_at"][:10])
+        today = datetime.date.today()
+        stats["years"] = today.year - created.year - (
+            (today.month, today.day) < (created.month, created.day))
     except Exception as e:
         print("user stats fallback:", e)
+    try:
+        repos = get(f"https://api.github.com/users/{USER}/repos?per_page=100&type=owner")
+        stats["stars"] = sum(r.get("stargazers_count", 0) for r in repos)
+    except Exception as e:
+        print("stars fallback:", e)
+    # PRs merged auto-count: needs a PAT with access to the private repo
+    # (repo secret PROFILE_PAT). Without it search only sees public PRs,
+    # so keep the verified fallback when the count comes back lower.
+    pat = os.environ.get("PROFILE_PAT", "")
+    if pat:
+        try:
+            req = urllib.request.Request(
+                "https://api.github.com/search/issues?q=is:pr+is:merged+author:" + USER,
+                headers={"Accept": "application/vnd.github+json",
+                         "Authorization": f"Bearer {pat}", "User-Agent": "profile-hero"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                total = json.load(r)["total_count"]
+            if total > stats["prs_merged"]:
+                stats["prs_merged"] = total
+        except Exception as e:
+            print("prs search fallback:", e)
     # PRs merged: most are in a private repo, so the search API (even with
     # GITHUB_TOKEN) only sees the public handful. Keep the verified total
     # from FALLBACK / PRS_MERGED env instead of letting it drop.
@@ -139,7 +165,7 @@ def hero(stats, avatar, dark=True):
     portrait_fade = fade("1;1;1;1;0.10;0.10;1;1;1")
 
     items = [("REPOSITORIES", stats["repos"]), ("FOLLOWERS", stats["followers"]),
-             ("TOTAL STARS", stats.get("stars", 3)), ("YEARS ON GITHUB", 4)]
+             ("TOTAL STARS", stats.get("stars", 3)), ("YEARS ON GITHUB", stats.get("years", 4))]
     stat_svg = []
     for idx, (label, val) in enumerate(items):
         x = 72 + idx * 272

@@ -26,6 +26,7 @@ def inner(svg, prefix):
 def profile(dark=True):
     stats = make_hero.fetch_stats()
     months, tstats = make_telemetry.fetch()
+    tstats["prs_merged"] = stats["prs_merged"]
     avatar = next(p for p in ["assets/avatar.png", "avatar.png", "scripts/../assets/avatar.png"] if os.path.exists(p))
     hero = inner(make_hero.hero(stats, avatar, dark=dark), "hero")
     stack = inner(make_stack.stack(dark=dark), "stack")
