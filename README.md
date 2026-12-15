@@ -1,3 +1,9 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/thang1834/thang1834/main/assets/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/thang1834/thang1834/main/assets/hero-light.svg">
+  <img alt="Thang Duc Nguyen — profile hero" src="https://raw.githubusercontent.com/thang1834/thang1834/main/assets/hero-dark.svg" width="100%">
+</picture>
+
 # 👋 Hi there! I'm Thang
 
 ### 👨🏻‍💻 About Me
@@ -74,6 +80,13 @@ I'm a software developer passionate about building applications and constantly l
 <div align="center">
   <img src="https://komarev.com/ghpvc/?username=thang1834&label=PROFILE+VIEWS&color=05122A&style=flat&edge_flat=true" alt="Profile Views" />
 </div>
+
+## 🛰️ Mission Telemetry
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/thang1834/thang1834/main/assets/telemetry-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/thang1834/thang1834/main/assets/telemetry-light.svg">
+  <img alt="Mission telemetry" src="https://raw.githubusercontent.com/thang1834/thang1834/main/assets/telemetry-dark.svg" width="100%">
+</picture>
 
 ## 👻 Contributions
 <picture>
