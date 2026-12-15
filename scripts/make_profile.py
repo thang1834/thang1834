@@ -40,6 +40,7 @@ def profile(dark=True):
     else:
         pac_url = ("https://raw.githubusercontent.com/thang1834/thang1834/pacman-output/"
                    + ("pacman-contribution-graph-dark.svg" if dark else "pacman-contribution-graph.svg"))
+    extra = 70 if contrib == "snake" else 0
     pac_svg = ""
     try:
         import urllib.request
@@ -50,7 +51,7 @@ def profile(dark=True):
         view = vb.group(1) if vb else (f"0 0 {wm.group(1)} {wm.group(2)}" if wm else "0 0 1166 184")
         if dark:
             raw = raw.replace('fill="#0d1117"', 'fill="#050a14"')
-        pac_svg = (f'<svg x="56" y="{y_pac + 28}" width="1088" height="172" '
+        pac_svg = (f'<svg x="56" y="{y_pac + 28}" width="1088" height="{172 + extra}" '
                    f'viewBox="{view}" preserveAspectRatio="xMidYMid meet">'
                    + inner(raw, "pac") + "</svg>")
     except Exception as e:
@@ -58,7 +59,7 @@ def profile(dark=True):
     bg = "#050a14" if dark else "#f6f8fa"
     sub = "#7d9bb5" if dark else "#4d6a7a"
     accent = "#7cc7e8" if dark else "#0969da"
-    H = y_pac + 372
+    H = y_pac + 372 + extra
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="{H}" viewBox="0 0 1200 {H}">
 <defs><linearGradient id="border-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{accent}" stop-opacity="0.55"/><stop offset="0.5" stop-color="{accent}" stop-opacity="0.15"/><stop offset="1" stop-color="#ff2d55" stop-opacity="0.4"/></linearGradient></defs>
 <rect width="1200" height="{H}" fill="{bg}"/>
@@ -69,20 +70,20 @@ def profile(dark=True):
 <g stroke="{accent}" stroke-width="2" fill="none"><!-- contrib-corner -->
   <path d="M 46 {y_pac - 24} L 28 {y_pac - 24} L 28 {y_pac - 6}"/>
   <path d="M 1154 {y_pac - 24} L 1172 {y_pac - 24} L 1172 {y_pac - 6}"/>
-  <path d="M 46 {y_pac + 214} L 28 {y_pac + 214} L 28 {y_pac + 196}"/>
-  <path d="M 1154 {y_pac + 214} L 1172 {y_pac + 214} L 1172 {y_pac + 196}"/>
+  <path d="M 46 {y_pac + 214 + extra} L 28 {y_pac + 214 + extra} L 28 {y_pac + 196 + extra}"/>
+  <path d="M 1154 {y_pac + 214 + extra} L 1172 {y_pac + 214 + extra} L 1172 {y_pac + 196 + extra}"/>
 </g>
 <text x="56" y="{y_pac + 8}" font-family="Consolas, monospace" font-size="16" letter-spacing="5" fill="{accent}">CONTRIBUTIONS</text>
 {pac_svg}
 
 
 <g font-family="Consolas, monospace">
-  <rect x="438" y="{y_pac + 226}" width="150" height="40" rx="20" fill="none" stroke="{accent}" stroke-opacity="0.5"/>
-  <text x="513" y="{y_pac + 252}" font-size="16" fill="{sub}" text-anchor="middle">PayPal</text>
-  <rect x="604" y="{y_pac + 226}" width="196" height="40" rx="20" fill="none" stroke="{accent}" stroke-opacity="0.5"/>
-  <text x="702" y="{y_pac + 252}" font-size="16" fill="{sub}" text-anchor="middle">Buy Me a Coffee</text>
-  <clipPath id="thanks-clip"><rect x="318" y="{y_pac + 292}" width="0" height="34"><animate attributeName="width" dur="7s" repeatCount="indefinite" keyTimes="0;0.55;0.85;1" values="0;564;564;0"/></rect></clipPath>
-  <text x="318" y="{y_pac + 316}" font-size="19" fill="{sub}" clip-path="url(#thanks-clip)">Thanks for visiting! Feel free to reach out to collaborate.</text>
+  <rect x="438" y="{y_pac + 226 + extra}" width="150" height="40" rx="20" fill="none" stroke="{accent}" stroke-opacity="0.5"/>
+  <text x="513" y="{y_pac + 252 + extra}" font-size="16" fill="{sub}" text-anchor="middle">PayPal</text>
+  <rect x="604" y="{y_pac + 226 + extra}" width="196" height="40" rx="20" fill="none" stroke="{accent}" stroke-opacity="0.5"/>
+  <text x="702" y="{y_pac + 252 + extra}" font-size="16" fill="{sub}" text-anchor="middle">Buy Me a Coffee</text>
+  <clipPath id="thanks-clip"><rect x="318" y="{y_pac + 292 + extra}" width="0" height="34"><animate attributeName="width" dur="7s" repeatCount="indefinite" keyTimes="0;0.55;0.85;1" values="0;564;564;0"/></rect></clipPath>
+  <text x="318" y="{y_pac + 316 + extra}" font-size="19" fill="{sub}" clip-path="url(#thanks-clip)">Thanks for visiting! Feel free to reach out to collaborate.</text>
 </g>
 <rect x="1" y="1" width="1198" height="{H-2}" rx="18" fill="none" stroke="url(#border-grad)" stroke-width="1.5"/></svg>'''
 
@@ -91,10 +92,14 @@ def main():
     out = sys.argv[1] if len(sys.argv) > 1 else "."
     os.makedirs(out, exist_ok=True)
     y_pac = 1496
-    slices = [("top", 0, 0, 1200, y_pac + 226), ("mid-left", 0, y_pac + 226, 438, 40),
-              ("pill-paypal", 438, y_pac + 226, 150, 40), ("mid-gap", 588, y_pac + 226, 16, 40),
-              ("pill-coffee", 604, y_pac + 226, 196, 40), ("mid-right", 800, y_pac + 226, 400, 40),
-              ("bottom", 0, y_pac + 266, 1200, 106)]
+    import datetime
+    contrib = os.environ.get("CONTRIB") or (
+        "snake" if (datetime.datetime.utcnow().hour + 7) % 2 else "pacman")
+    extra = 70 if contrib == "snake" else 0
+    slices = [("top", 0, 0, 1200, y_pac + 226 + extra), ("mid-left", 0, y_pac + 226 + extra, 438, 40),
+              ("pill-paypal", 438, y_pac + 226 + extra, 150, 40), ("mid-gap", 588, y_pac + 226 + extra, 16, 40),
+              ("pill-coffee", 604, y_pac + 226 + extra, 196, 40), ("mid-right", 800, y_pac + 226 + extra, 400, 40),
+              ("bottom", 0, y_pac + 266 + extra, 1200, 106)]
     for dark, name in [(True, "profile-dark.svg"), (False, "profile-light.svg")]:
         full = profile(dark)
         open(os.path.join(out, name), "w", encoding="utf-8").write(full)
