@@ -29,10 +29,10 @@ def stack(dark=True):
         parts.append(f'<text x="56" y="{y+6}" font-family="Consolas, monospace" font-size="13" letter-spacing="3" fill="{sub}">{label}</text>')
         x = 252
         for it in items:
-            w = 30 + len(it) * 10.5
+            w = 48 + len(it) * 10.5
             parts.append(f'<rect x="{x:.0f}" y="{y-20}" width="{w:.0f}" height="38" rx="19" fill="{pill}" stroke="{pill_line}"/>')
-            parts.append(f'<circle cx="{x+18:.0f}" cy="{y-1}" r="3" fill="{accent}"/>')
-            parts.append(f'<text x="{x+30:.0f}" y="{y+5}" font-family="Consolas, monospace" font-size="16" fill="{ink}">{it}</text>')
+            parts.append(f'<circle cx="{x+22:.0f}" cy="{y-1}" r="3" fill="{accent}"/>')
+            parts.append(f'<text x="{x+36:.0f}" y="{y+5}" font-family="Consolas, monospace" font-size="16" fill="{ink}">{it}</text>')
             x += w + 14
         y += 64
     def corner(x, y, dx, dy):
