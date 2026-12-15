@@ -128,14 +128,14 @@
 <rect x="586" y="428" width="181" height="14" fill="#a8d8f0"/><text x="586" y="464" font-family="Consolas, monospace" font-size="12" letter-spacing="2" fill="#7d9bb5">RUST</text><rect x="770" y="428" width="160" height="14" fill="#6fb3d9"/><text x="770" y="464" font-family="Consolas, monospace" font-size="12" letter-spacing="2" fill="#7d9bb5">PYTHON</text><rect x="933" y="428" width="116" height="14" fill="#4a86ad"/><text x="933" y="464" font-family="Consolas, monospace" font-size="12" letter-spacing="2" fill="#7d9bb5">VUE / TS</text><rect x="1052" y="428" width="73" height="14" fill="#2c5a7c"/><text x="1052" y="464" font-family="Consolas, monospace" font-size="12" letter-spacing="2" fill="#7d9bb5">GO · JAVA</text>
 </g>
 <text x="56" y="1504" font-family="Consolas, monospace" font-size="16" letter-spacing="5" fill="#7cc7e8">CONTRIBUTIONS</text>
-<svg x="56" y="1524" width="1088" height="190" viewBox="0 0 20 20" preserveAspectRatio="xMidYMid meet"><desc>Generated with pacman-contribution-graph on Tue Dec 15 2026 08:05:03 GMT+0000 (Coordinated Universal Time)</desc><metadata>
+<svg x="56" y="1524" width="1088" height="172" viewBox="0 0 20 20" preserveAspectRatio="xMidYMid meet"><desc>Generated with pacman-contribution-graph on Tue Dec 15 2026 08:05:03 GMT+0000 (Coordinated Universal Time)</desc><metadata>
 		<info>
 			<frames>1027</frames>
 			<frameRate>5</frameRate>
 			<durationMs>205400</durationMs>
 			<generatedOn>2026-12-15T08:05:03.528Z</generatedOn>
 		</info>
-	</metadata><rect width="100%" height="100%" fill="#0d1117"/><defs>
+	</metadata><rect width="100%" height="100%" fill="#050a14"/><defs>
                 <symbol id="pac-ghost-blinky-up" viewBox="0 0 20 20">
                     <image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABiklEQVR4nIXSO2sVURQF4G8mMwa8QU2KxFcjCoIgacR/oCBYCP4fsTEIBkWwEK21UAQLIdjYaKEiJIXBXhNBCFaSeDP3zLa4mdyj5rHgwNmPtffZ62z+Q4miKHlWs3yALwUvKYphbC8UjDN3nIUB/SCCSDRnWKiZVxTFrvxp5kMRHbEltaTODuIED3YkT3FnUy+uS815qQkzMSJOxAWpuSo1A72Y4f5f5DFuBpE+vmsmZ9ukF9Eu/xwV+Pw1TEYcOtum9GmxCaLmdl7jeRDp968mcnQFMqS02bSkMV5tS36UBL6t7ixO6o/uK6sKymM0Q9l5NKC/Ldb3lWGrqenRCw73hr61H9viDujjKbztnLnae50uF4sl1nf91/2xvt9q7YuyEwKCNg+2DFoGue/fnHLoGwbyZQ/akqqkykkFZW6XmNy6VJdYyhPP8eE07/PCl1kqqbbMI3BrjY1rvMH4SW4kmou86Eac5UmiOcUcxq/wep2NirugYh4TXfOah6izUauax5leB2vuwR+e2vAshd8i9AAAAABJRU5ErkJggg==" width="20" height="20"/>
                 </symbol>
