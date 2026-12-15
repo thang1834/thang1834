@@ -13,10 +13,13 @@
 <text x="76" y="380" font-family="Arial, sans-serif" font-size="19" fill="#59636e">and AI-agent tooling, learning by doing.</text>
 </g>
 <circle cx="905" cy="215" r="186" fill="none" stroke="#d1d9e0" stroke-width="2"/>
-<circle cx="905" cy="215" r="186" fill="none" stroke="#ff2d55" stroke-width="2.5" stroke-dasharray="150 1019" stroke-linecap="round" opacity="0.85"><animateTransform attributeName="transform" type="rotate" from="0 905 215" to="360 905 215" dur="18s" repeatCount="indefinite"/></circle>
-<circle cx="905" cy="215" r="197" fill="none" stroke="#a78bfa" stroke-width="2" stroke-dasharray="220 1018" stroke-linecap="round" opacity="0.75"><animateTransform attributeName="transform" type="rotate" from="360 905 215" to="0 905 215" dur="28s" repeatCount="indefinite"/></circle>
-<circle cx="905" cy="215" r="197" fill="none" stroke="#ff7aa2" stroke-width="2" stroke-dasharray="60 1178" stroke-linecap="round" opacity="0.8"><animateTransform attributeName="transform" type="rotate" from="120 905 215" to="480 905 215" dur="14s" repeatCount="indefinite"/></circle>
-<circle cx="905" cy="215" r="178" fill="none" stroke="#c084fc" stroke-width="1.8" stroke-dasharray="90 1028" stroke-linecap="round" opacity="0.7"><animateTransform attributeName="transform" type="rotate" from="240 905 215" to="-120 905 215" dur="22s" repeatCount="indefinite"/></circle>
+<g><animateTransform attributeName="transform" type="rotate" from="0 905 215" to="360 905 215" dur="24s" repeatCount="indefinite"/>
+<circle cx="905" cy="215" r="186" fill="none" stroke="#ff2d55" stroke-width="2.5" stroke-dasharray="150 1019" stroke-linecap="round" opacity="0.85"/>
+<circle cx="905" cy="215" r="186" fill="none" stroke="#a78bfa" stroke-width="2.5" stroke-dasharray="0 260 200 709" stroke-linecap="round" opacity="0.8"/>
+<circle cx="905" cy="215" r="186" fill="none" stroke="#ff7aa2" stroke-width="2.5" stroke-dasharray="0 560 90 519" stroke-linecap="round" opacity="0.8"/>
+<circle cx="905" cy="215" r="186" fill="none" stroke="#c084fc" stroke-width="2.5" stroke-dasharray="0 780 130 259" stroke-linecap="round" opacity="0.75"/>
+<circle cx="905" cy="215" r="186" fill="none" stroke="#f472b6" stroke-width="2.5" stroke-dasharray="0 1020 60 89" stroke-linecap="round" opacity="0.8"/>
+</g>
 <circle cx="905" cy="215" r="172" fill="#ffffff" stroke="#1a7f37" stroke-width="1.5" stroke-dasharray="4 7" opacity="0.95"><animateTransform attributeName="transform" type="rotate" from="360 905 215" to="0 905 215" dur="90s" repeatCount="indefinite"/></circle>
 <g opacity="1"><animate attributeName="opacity" dur="20s" repeatCount="indefinite" keyTimes="0;0.20;0.28;0.45;0.50;0.62;0.74;0.82;1" values="1;1;1;1;0.10;0.10;1;1;1" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"/>
 <circle cx="879.3" cy="54.0" r="1.25" fill="rgb(31,35,40)" opacity="0.50"/>
