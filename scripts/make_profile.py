@@ -31,8 +31,15 @@ def profile(dark=True):
     stack = inner(make_stack.stack(dark=dark), "stack")
     telem = inner(make_telemetry.telemetry(months, tstats, dark=dark), "telem")
     y_stack, y_telem, y_pac = 548, 948, 1496
-    pac_url = ("https://raw.githubusercontent.com/thang1834/thang1834/pacman-output/"
-               + ("pacman-contribution-graph-dark.svg" if dark else "pacman-contribution-graph.svg"))
+    import datetime
+    contrib = os.environ.get("CONTRIB") or (
+        "snake" if (datetime.datetime.utcnow().hour + 7) % 2 else "pacman")
+    if contrib == "snake":
+        pac_url = ("https://raw.githubusercontent.com/thang1834/thang1834/output/"
+                   + ("github-snake-dark.svg" if dark else "github-snake.svg"))
+    else:
+        pac_url = ("https://raw.githubusercontent.com/thang1834/thang1834/pacman-output/"
+                   + ("pacman-contribution-graph-dark.svg" if dark else "pacman-contribution-graph.svg"))
     pac_svg = ""
     try:
         import urllib.request
