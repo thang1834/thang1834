@@ -209,10 +209,10 @@ def hero(stats, avatar, dark=True):
     about1 = "Đam mê xây dựng ứng dụng và khám phá công nghệ mới —" if vi else "Passionate about building applications and exploring new"
     about2 = "học qua thực hành, giải quyết vấn đề một cách thực tế." if vi else "technologies — learning by doing, solving problems practically."
     items = [("REPOSITORIES", stats["repos"]), ("FOLLOWERS", stats["followers"]),
-             ("TOTAL STARS", stats.get("stars", 3)), ("PROFILE VIEWS", f"{stats.get('views', 1343):,}")]
+             ("TOTAL STARS", stats.get("stars", 3)), ("PROFILE VIEWS", stats.get('views', 1343))]
     if vi:
         items = [("REPO", stats["repos"]), ("NGƯỜI THEO DÕI", stats["followers"]),
-                 ("TỔNG SAO", stats.get("stars", 3)), ("LƯỢT XEM PROFILE", f"{stats.get('views', 1343):,}")]
+                 ("TỔNG SAO", stats.get("stars", 3)), ("LƯỢT XEM PROFILE", stats.get('views', 1343))]
     stat_svg = []
     for idx, (label, val) in enumerate(items):
         x = 72 + idx * 272
