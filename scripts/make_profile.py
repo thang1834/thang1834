@@ -126,7 +126,7 @@ def main():
         head += re.search(r'<rect width="1200"[^>]*/>', body).group(0)
         head += body[body.rindex('<g font-family="Consolas, monospace">'):]
         for sname, x, y, w, h in slices:
-            content = body if sname in ("top", "head-left", "head-right") else (head if sname.startswith(("head", "pill-lang")) else small)
+            content = body if sname in ("top", "head-top", "head-left", "head-right") else (head if sname.startswith(("head", "pill-lang")) else small)
             svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
                    f'viewBox="{x} {y} {w} {h}">{content}</svg>')
             open(os.path.join(out, f"{prefix}-{sname}-{mode}.svg"), "w", encoding="utf-8").write(svg)
