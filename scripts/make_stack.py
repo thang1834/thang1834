@@ -6,8 +6,8 @@ import sys
 ROWS = [
     ("CORE", ["Rust", "Python", "TypeScript", "Vue.js", "Go", "Java", "C#"]),
     ("FRAMEWORKS", ["Spring Boot", "Nuxt.js", "Node.js", ".NET"]),
-    ("AI & OCR", ["RapidOCR", "PaddleOCR", "ONNX Runtime", "OpenCV", "LLM Agents", "MCP"]),
-    ("DATA & DEVOPS", ["Postgres", "Docker", "Cloudflare", "Playwright", "Pytest"]),
+    ("AI &amp; OCR", ["RapidOCR", "PaddleOCR", "ONNX Runtime", "OpenCV", "LLM Agents", "MCP"]),
+    ("DATA &amp; DEVOPS", ["Postgres", "Docker", "Cloudflare", "Playwright", "Pytest"]),
 ]
 
 
