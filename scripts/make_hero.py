@@ -138,8 +138,8 @@ def hero(stats, avatar, dark=True):
     subtitle_fade = fade("1;1;1;1;0;0;0;1;1")
     portrait_fade = fade("1;1;1;1;0.10;0.10;1;1;1")
 
-    items = [("REPOSITORIES", stats["repos"]), ("PRS MERGED", stats["prs_merged"]),
-             ("CONTRIBUTIONS", stats["contributions"]), ("FOLLOWERS", stats["followers"])]
+    items = [("REPOSITORIES", stats["repos"]), ("FOLLOWERS", stats["followers"]),
+             ("TOTAL STARS", stats.get("stars", 3)), ("YEARS ON GITHUB", 4)]
     stat_svg = []
     for idx, (label, val) in enumerate(items):
         x = 72 + idx * 272
@@ -159,8 +159,8 @@ def hero(stats, avatar, dark=True):
 <g opacity="1">{subtitle_fade}
 <text x="76" y="272" font-family="Arial, sans-serif" font-size="27" font-weight="600" fill="{ink}">Software Developer</text>
 <text x="76" y="310" font-family="Consolas, monospace" font-size="19" fill="{sub}">Rust · Python · Vue · AI &amp; OCR</text>
-<text x="76" y="352" font-family="Arial, sans-serif" font-size="19" fill="{sub}">Building land-document OCR systems</text>
-<text x="76" y="380" font-family="Arial, sans-serif" font-size="19" fill="{sub}">and AI-agent tooling, learning by doing.</text>
+<text x="76" y="352" font-family="Arial, sans-serif" font-size="19" fill="{sub}">Passionate about building applications and exploring new</text>
+<text x="76" y="380" font-family="Arial, sans-serif" font-size="19" fill="{sub}">technologies — learning by doing, solving problems practically.</text>
 </g>
 <circle cx="905" cy="215" r="186" fill="none" stroke="{line}" stroke-width="2"/>
 <g><animateTransform attributeName="transform" type="rotate" from="0 905 215" to="360 905 215" dur="24s" repeatCount="indefinite"/>

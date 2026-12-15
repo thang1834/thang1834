@@ -98,21 +98,19 @@ def telemetry(months, s, dark=True):
         return f'<path d="M {x + dx * 18} {y} L {x} {y} L {x} {y + dy * 18}" fill="none" stroke="{accent}" stroke-width="2"/>'
 
     cells = [
-        ("MISSION ELAPSED", f"{s['years']}", "YEARS ON GITHUB"),
         ("DISTANCE", f"{s['total']:,}", "CONTRIBUTIONS · 12 MO"),
         ("TIME IN ORBIT", f"{s['active']}", "ACTIVE DAYS"),
         ("LONGEST BURN", f"{s['longest']}", "DAY STREAK"),
         ("PAYLOAD", f"{s['prs_merged']:,}", "PRS MERGED"),
-        ("CREW", f"{s['followers']}", "FOLLOWERS"),
     ]
     cell_svg = []
     for i, (label, val, unit) in enumerate(cells):
-        x = 600 + (i % 3) * 200
-        y = 128 + (i // 3) * 148
+        x = 610 + (i % 2) * 290
+        y = 140 + (i // 2) * 150
         cell_svg.append(corner(x - 14, y - 34, 1, 1))
-        cell_svg.append(corner(x + 158, y - 34, -1, 1))
+        cell_svg.append(corner(x + 238, y - 34, -1, 1))
         cell_svg.append(corner(x - 14, y + 62, 1, -1))
-        cell_svg.append(corner(x + 158, y + 62, -1, -1))
+        cell_svg.append(corner(x + 238, y + 62, -1, -1))
         cell_svg.append(f'<text x="{x}" y="{y - 12}" font-family="Consolas, monospace" font-size="13" letter-spacing="3" fill="{sub}">{label}</text>')
         cell_svg.append(f'<text x="{x}" y="{y + 30}" font-family="Arial, sans-serif" font-size="42" font-weight="300" fill="{ink}">{val}</text>')
         cell_svg.append(f'<text x="{x}" y="{y + 54}" font-family="Consolas, monospace" font-size="10.5" letter-spacing="1" fill="{accent}">{unit}</text>')
