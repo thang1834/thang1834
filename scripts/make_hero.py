@@ -55,6 +55,17 @@ def fetch_stats():
             (today.month, today.day) < (created.month, created.day))
     except Exception as e:
         print("user stats fallback:", e)
+    try:
+        req = urllib.request.Request(
+            f"https://komarev.com/ghpvc/?username={USER}",
+            headers={"User-Agent": "Mozilla/5.0"})
+        svg = urllib.request.urlopen(req, timeout=20).read().decode()
+        import re as _re2
+        m = _re2.findall(r">([\d,]+)</text>", svg)
+        if m:
+            stats["views"] = int(m[-1].replace(",", ""))
+    except Exception as e:
+        print("views fallback:", e)
     pat = os.environ.get("PROFILE_PAT", "")
     try:
         # With PROFILE_PAT, /user/repos sees private owned repos too, so
@@ -198,10 +209,10 @@ def hero(stats, avatar, dark=True):
     about1 = "Đam mê xây dựng ứng dụng và khám phá công nghệ mới —" if vi else "Passionate about building applications and exploring new"
     about2 = "học qua thực hành, giải quyết vấn đề một cách thực tế." if vi else "technologies — learning by doing, solving problems practically."
     items = [("REPOSITORIES", stats["repos"]), ("FOLLOWERS", stats["followers"]),
-             ("TOTAL STARS", stats.get("stars", 3)), ("YEARS ON GITHUB", stats.get("years", 4))]
+             ("TOTAL STARS", stats.get("stars", 3)), ("PROFILE VIEWS", f"{stats.get('views', 1343):,}")]
     if vi:
         items = [("REPO", stats["repos"]), ("NGƯỜI THEO DÕI", stats["followers"]),
-                 ("TỔNG SAO", stats.get("stars", 3)), ("NĂM TRÊN GITHUB", stats.get("years", 4))]
+                 ("TỔNG SAO", stats.get("stars", 3)), ("LƯỢT XEM PROFILE", f"{stats.get('views', 1343):,}")]
     stat_svg = []
     for idx, (label, val) in enumerate(items):
         x = 72 + idx * 272
