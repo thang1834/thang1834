@@ -35,6 +35,9 @@ def stack(dark=True):
             parts.append(f'<text x="{x+30:.0f}" y="{y+5}" font-family="Consolas, monospace" font-size="16" fill="{ink}">{it}</text>')
             x += w + 14
         y += 64
+    def corner(x, y, dx, dy):
+        return f'<path d="M {x + 18*dx} {y} L {x} {y} L {x} {y + 18*dy}" fill="none" stroke="{accent}" stroke-width="2"/>'
+    parts += [corner(28, 28, 1, 1), corner(W-28, 28, -1, 1), corner(28, H-28, 1, -1), corner(W-28, H-28, -1, -1)]
     parts.append('</svg>')
     return "\n".join(parts)
 

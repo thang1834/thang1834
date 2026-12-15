@@ -16,6 +16,7 @@ def inner(svg, prefix):
     for idv in set(re.findall(r'id="([^"]+)"', body)):
         body = body.replace(f'id="{idv}"', f'id="{prefix}-{idv}"')
         body = body.replace(f'url(#{idv})', f'url(#{prefix}-{idv})')
+        body = body.replace(f'href="#{idv}"', f'href="#{prefix}-{idv}"')
     # seamless: drop per-section card borders/backgrounds, one panel only
     body = re.sub(r'<rect[^>]*fill="none" stroke="[^"]*"[^>]*/>', '', body)
     body = re.sub(r'<rect width="1200" height="\d+" rx="18" fill="[^"]*"/>', '', body)
@@ -36,8 +37,9 @@ def profile(dark=True):
     try:
         import urllib.request
         raw = urllib.request.urlopen(pac_url, timeout=20).read().decode()
-        vb = re.search(r'viewBox="([^"]+)"', raw)
-        wm = re.search(r'<svg width="(\d+)" height="(\d+)"', raw)
+        root = re.match(r'\s*<svg[^>]*>', raw).group(0)
+        vb = re.search(r'viewBox="([^"]+)"', root)
+        wm = re.search(r'width="(\d+)" height="(\d+)"', root)
         view = vb.group(1) if vb else (f"0 0 {wm.group(1)} {wm.group(2)}" if wm else "0 0 1166 184")
         if dark:
             raw = raw.replace('fill="#0d1117"', 'fill="#050a14"')
@@ -49,14 +51,24 @@ def profile(dark=True):
     bg = "#050a14" if dark else "#f6f8fa"
     sub = "#7d9bb5" if dark else "#4d6a7a"
     accent = "#7cc7e8" if dark else "#0969da"
-    H = y_pac + 240
+    H = y_pac + 372
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="{H}" viewBox="0 0 1200 {H}">
-<rect width="1200" height="{H}" fill="{bg}"/><rect x="1" y="1" width="1198" height="{H-2}" rx="18" fill="none" stroke="{accent}" stroke-opacity="0.35"/>
+<defs><linearGradient id="border-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{accent}" stop-opacity="0.55"/><stop offset="0.5" stop-color="{accent}" stop-opacity="0.15"/><stop offset="1" stop-color="#ff2d55" stop-opacity="0.4"/></linearGradient></defs>
+<rect width="1200" height="{H}" fill="{bg}"/><rect x="1" y="1" width="1198" height="{H-2}" rx="18" fill="none" stroke="url(#border-grad)" stroke-width="1.5"/>
 <g>{hero}</g>
 <g transform="translate(0,{y_stack})">{stack}</g>
 <g transform="translate(0,{y_telem})">{telem}</g>
 <text x="56" y="{y_pac + 8}" font-family="Consolas, monospace" font-size="16" letter-spacing="5" fill="{accent}">CONTRIBUTIONS</text>
 {pac_svg}
+
+<g font-family="Consolas, monospace">
+  <rect x="438" y="{y_pac + 226}" width="150" height="40" rx="20" fill="none" stroke="{accent}" stroke-opacity="0.5"/>
+  <text x="513" y="{y_pac + 252}" font-size="16" fill="{sub}" text-anchor="middle">PayPal</text>
+  <rect x="604" y="{y_pac + 226}" width="196" height="40" rx="20" fill="none" stroke="{accent}" stroke-opacity="0.5"/>
+  <text x="702" y="{y_pac + 252}" font-size="16" fill="{sub}" text-anchor="middle">Buy Me a Coffee</text>
+  <clipPath id="thanks-clip"><rect x="318" y="{y_pac + 292}" width="0" height="34"><animate attributeName="width" dur="7s" repeatCount="indefinite" keyTimes="0;0.55;0.85;1" values="0;564;564;0"/></rect></clipPath>
+  <text x="318" y="{y_pac + 316}" font-size="19" fill="{sub}" clip-path="url(#thanks-clip)">Thanks for visiting! Feel free to reach out to collaborate.</text>
+</g>
 </svg>'''
 
 
