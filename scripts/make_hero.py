@@ -5,6 +5,7 @@ Usage: python3 make_hero.py [avatar.png] [out_dir]
 Stats are fetched from the GitHub API when possible (GITHUB_TOKEN env optional);
 fallbacks keep the card rendering offline.
 """
+import base64
 import json
 import os
 import sys
@@ -13,7 +14,7 @@ import urllib.request
 from PIL import Image, ImageEnhance
 
 USER = "thang1834"
-FALLBACK = {"repos": 26, "prs_merged": 979, "contributions": 6726, "followers": 24}
+FALLBACK = {"repos": 26, "prs_merged": 988, "contributions": 6809, "followers": 24}
 
 
 def fetch_stats():
@@ -107,7 +108,7 @@ def hero(stats, avatar, dark=True):
     for y in range(0, H + 1, 48):
         grid_lines.append(f'<line x1="0" y1="{y}" x2="{W}" y2="{y}" stroke="{grid}" stroke-width="1"/>')
 
-    portrait = dot_portrait(avatar, 905, 215, 168, dark=dark)
+    avatar_b64 = base64.b64encode(open(avatar, 'rb').read()).decode()
 
     # 3D wordmark: stacked offset layers
     layers = []
@@ -166,7 +167,8 @@ def hero(stats, avatar, dark=True):
 </g>
 <circle cx="905" cy="215" r="172" fill="{panel}" stroke="{accent}" stroke-width="1.5" stroke-dasharray="4 7" opacity="0.95"><animateTransform attributeName="transform" type="rotate" from="360 905 215" to="0 905 215" dur="90s" repeatCount="indefinite"/></circle>
 <g opacity="1">{portrait_fade}
-{portrait}
+<clipPath id="avatarclip"><circle cx="905" cy="215" r="168"/></clipPath>
+<image href="data:image/png;base64,{avatar_b64}" x="737" y="47" width="336" height="336" clip-path="url(#avatarclip)" preserveAspectRatio="xMidYMid slice"/>
 </g>
 <g clip-path="url(#portraitclip)">
 <g><animateTransform attributeName="transform" type="translate" dur="6s" repeatCount="indefinite" keyTimes="0;0.82;1" values="0 -205;0 205;0 205" calcMode="spline" keySplines="0.45 0 0.55 1;0 0 1 1"/>
