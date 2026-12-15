@@ -34,8 +34,12 @@ def profile(dark=True):
         import urllib.request
         raw = urllib.request.urlopen(pac_url, timeout=20).read().decode()
         vb = re.search(r'viewBox="([^"]+)"', raw)
-        pac_svg = (f'<svg x="56" y="{y_pac + 28}" width="1088" height="190" '
-                   f'viewBox="{vb.group(1) if vb else "0 0 880 200"}" preserveAspectRatio="xMidYMid meet">'
+        wm = re.search(r'<svg width="(\d+)" height="(\d+)"', raw)
+        view = vb.group(1) if vb else (f"0 0 {wm.group(1)} {wm.group(2)}" if wm else "0 0 1166 184")
+        if dark:
+            raw = raw.replace('fill="#0d1117"', 'fill="#050a14"')
+        pac_svg = (f'<svg x="56" y="{y_pac + 28}" width="1088" height="172" '
+                   f'viewBox="{view}" preserveAspectRatio="xMidYMid meet">'
                    + inner(raw, "pac") + "</svg>")
     except Exception as e:
         print("pacman fetch failed:", e)
