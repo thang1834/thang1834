@@ -6,9 +6,9 @@
 
 ## 🛠️ Tech Stack
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/thang1834/thang1834/main/assets/stack-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/thang1834/thang1834/main/assets/stack-light.svg">
-  <img alt="Tech stack" src="https://raw.githubusercontent.com/thang1834/thang1834/main/assets/stack-dark.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/thang1834/thang1834/main/assets/stack-dark.svg?v=2">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/thang1834/thang1834/main/assets/stack-light.svg?v=2">
+  <img alt="Tech stack" src="https://raw.githubusercontent.com/thang1834/thang1834/main/assets/stack-dark.svg?v=2" width="100%">
 </picture>
 
 ## 🛰️ Mission Telemetry
