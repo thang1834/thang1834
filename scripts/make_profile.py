@@ -138,7 +138,9 @@ def main():
     slices = [("head-top", 0, 0, 1200, 64),
               ("head-left", 0, 64, 208, 44), ("pill-lang", 208, 64, 132, 44),
               ("head-right", 340, 64, 860, 44),
-              ("top", 0, 108, 1200, y_pac + 118 + extra), ("mid-left", 0, y_pac + 226 + extra, 438, 40),
+              ("top", 0, 108, 1200, 332),
+              ("stats-left", 0, 440, 888, 60), ("stats-right", 1028, 440, 172, 60),
+              ("upper", 0, 500, 1200, y_pac + extra - 500 + 226), ("mid-left", 0, y_pac + 226 + extra, 438, 40),
               ("pill-paypal", 438, y_pac + 226 + extra, 150, 40), ("mid-gap", 588, y_pac + 226 + extra, 16, 40),
               ("pill-coffee", 604, y_pac + 226 + extra, 196, 40), ("mid-right", 800, y_pac + 226 + extra, 400, 40),
               ("bottom", 0, y_pac + 266 + extra, 1200, 106)]
@@ -154,7 +156,7 @@ def main():
         head += re.search(r'<rect width="1200"[^>]*/>', body).group(0)
         head += body[body.rindex('<g font-family="Consolas, monospace">'):]
         for sname, x, y, w, h in slices:
-            content = body if sname in ("top", "head-top", "head-left", "head-right") else (head if sname.startswith(("head", "pill-lang")) else small)
+            content = body if sname in ("top", "upper", "stats-left", "stats-right", "head-top", "head-left", "head-right") else (head if sname.startswith(("head", "pill-lang")) else small)
             svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
                    f'viewBox="{x} {y} {w} {h}">{content}</svg>')
             open(os.path.join(out, f"{prefix}-{sname}-{mode}.svg"), "w", encoding="utf-8").write(svg)

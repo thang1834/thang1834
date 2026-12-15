@@ -209,16 +209,16 @@ def hero(stats, avatar, dark=True):
     about1 = "Đam mê xây dựng ứng dụng và khám phá công nghệ mới —" if vi else "Passionate about building applications and exploring new"
     about2 = "học qua thực hành, giải quyết vấn đề một cách thực tế." if vi else "technologies — learning by doing, solving problems practically."
     items = [("REPOSITORIES", stats["repos"]), ("FOLLOWERS", stats["followers"]),
-             ("TOTAL STARS", stats.get("stars", 3)), ("PROFILE VIEWS", stats.get('views', 1343))]
+             ("TOTAL STARS", stats.get("stars", 3)), ("PROFILE VIEWS", "")]
     if vi:
         items = [("REPO", stats["repos"]), ("NGƯỜI THEO DÕI", stats["followers"]),
-                 ("TỔNG SAO", stats.get("stars", 3)), ("LƯỢT XEM PROFILE", stats.get('views', 1343))]
+                 ("TỔNG SAO", stats.get("stars", 3)), ("LƯỢT XEM PROFILE", "")]
     stat_svg = []
     for idx, (label, val) in enumerate(items):
         x = 72 + idx * 272
         stat_svg.append(f'<circle cx="{x}" cy="432" r="3.5" fill="{accent}"/>')
         stat_svg.append(f'<text x="{x + 14}" y="437" font-family="Consolas, monospace" font-size="15" letter-spacing="3" fill="{sub}">{label}</text>')
-        stat_svg.append(f'<text x="{x}" y="486" font-family="Arial, sans-serif" font-size="44" font-weight="700" fill="{ink}">{val:,}</text>')
+        stat_svg.append(f'<text x="{x}" y="486" font-family="Arial, sans-serif" font-size="44" font-weight="700" fill="{ink}">{val if isinstance(val,str) else format(val,',')}</text>')
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
 <defs><pattern id="dotpat" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="2.3" fill="{ink}"/></pattern><clipPath id="portraitclip"><circle cx="905" cy="215" r="172"/></clipPath><linearGradient id="scanglow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff2d55" stop-opacity="0"/><stop offset="0.85" stop-color="#ff2d55" stop-opacity="0.16"/><stop offset="1" stop-color="#ff2d55" stop-opacity="0.30"/></linearGradient></defs>
