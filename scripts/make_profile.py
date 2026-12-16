@@ -59,7 +59,7 @@ def profile(dark=True):
     y_stack, y_telem, y_pac = 548, 948, 1496
     import datetime
     contrib = os.environ.get("CONTRIB") or (
-        "snake" if (datetime.datetime.utcnow().hour + 7) % 2 else "pacman")
+        "snake" if (datetime.datetime.utcnow().minute // 10) % 2 else "pacman")
     if contrib == "snake":
         pac_url = ("https://raw.githubusercontent.com/thang1834/thang1834/output/"
                    + ("github-snake-dark.svg" if dark else "github-snake.svg"))
@@ -134,7 +134,7 @@ def main():
     y_pac = 1496
     import datetime
     contrib = os.environ.get("CONTRIB") or (
-        "snake" if (datetime.datetime.utcnow().hour + 7) % 2 else "pacman")
+        "snake" if (datetime.datetime.utcnow().minute // 10) % 2 else "pacman")
     extra = 110 if contrib == "snake" else 0
     slices = [("head-top", 0, 0, 1200, 64),
               ("head-left", 0, 64, 208, 44), ("pill-lang", 208, 64, 132, 44),
