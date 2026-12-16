@@ -108,6 +108,7 @@ def profile(dark=True):
   <path d="M 46 {y_pac + 214 + extra} L 28 {y_pac + 214 + extra} L 28 {y_pac + 196 + extra}"/>
   <path d="M 1154 {y_pac + 214 + extra} L 1172 {y_pac + 214 + extra} L 1172 {y_pac + 196 + extra}"/>
 </g>
+<line x1="56" y1="{y_pac + 22}" x2="1144" y2="{y_pac + 22}" stroke="{accent}" stroke-opacity="0.35" stroke-width="1"/>
 <text x="56" y="{y_pac + 8}" font-family="Consolas, monospace" font-size="16" letter-spacing="5" fill="{accent}">{"ĐÓNG GÓP" if os.environ.get("LANG")=="vi" else "CONTRIBUTIONS"}</text>
 {pac_svg}
 
